@@ -1,6 +1,6 @@
-import type { Problem } from "../../types";
+import type { ProblemSource } from "../../types";
 
-export const vendingMachine: Problem = {
+export const vendingMachine: ProblemSource = {
   id: "vending-machine",
   title: "Design Vending Machine",
   kind: "LLD Problem",

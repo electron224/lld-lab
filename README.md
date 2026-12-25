@@ -1,6 +1,6 @@
 # LLD Lab
 
-An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, and interview problem solving in the browser. It includes 25 short lessons, 22 pattern cards, 12 coding labs, and 8 module quizzes.
+An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, and interview problem solving in the browser. It includes 25 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, and C#, and 8 module quizzes.
 
 **Live demo:** [lld-lab-three.vercel.app](https://lld-lab-three.vercel.app)
 
@@ -24,17 +24,18 @@ All progress is stored locally in the browser. There is no account, backend, or 
 ## Features
 
 - **25 focused lessons** across 8 modules, from OOP fundamentals to machine coding and concurrency.
-- **12 runnable labs**: 6 full LLD problems and 6 pattern drills. Each lab includes requirements, examples, hints, automated checks, and a reference solution.
-- **Safe in-browser execution**: user code runs in a Web Worker with a timeout, so an infinite loop does not freeze the page.
+- **12 runnable labs in 3 languages**: 6 full LLD problems and 6 pattern drills, each with JavaScript, Java, and C# starter code, automated checks, and a reference solution.
+- **In-browser JavaScript execution**: JavaScript runs in a Web Worker with a timeout, so an infinite loop does not freeze the page.
+- **Runnable Java and C#**: Java and C# submissions compile and run through the public Wandbox service, with per-language code saved in the browser.
 - **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, and trade-offs.
 - **8 module quizzes** with 38 questions and explanations for every answer.
-- **Progress tracking**: completed lessons, solved labs, quiz scores, and last position persist in `localStorage`.
-- **Responsive workbook UI**: blueprint-style diagrams, a desktop sidebar, a mobile navigation drawer, and a CodeMirror editor.
+- **Progress tracking**: completed lessons, solved labs, quiz scores, last position, and separate code per language persist in `localStorage`.
+- **Responsive workbook UI**: blueprint-style diagrams, a desktop sidebar, a mobile navigation drawer, and a CodeMirror editor with JavaScript, Java, and C# syntax highlighting.
 - **Hash-based routing**: static hosting works without server rewrite rules.
 
 ## Screenshots
 
-The coding workspace with the Parking Lot reference solution and all 8 checks passing:
+The coding workspace with the Parking Lot Java reference solution and all 8 checks passing:
 
 ![Design Parking Lot workspace](docs/practice.png)
 
@@ -69,12 +70,12 @@ The pattern reference library:
 
 - [Vite 8](https://vite.dev/) and [React 19](https://react.dev/) with TypeScript 7
 - Custom CSS for the workbook and blueprint visual system
-- [CodeMirror 6](https://codemirror.net/) for the coding editor
+- [CodeMirror 6](https://codemirror.net/) for the coding editor, with JavaScript, Java, and C# language support
 - `react-markdown`, `remark-gfm`, and `rehype-highlight` for lesson content
 - `lucide-react` for icons
-- A Web Worker test runner for executing and checking lab submissions
+- A Web Worker for JavaScript tests and the [Wandbox API](https://wandbox.org/api/compile.json) for Java and C# tests
 
-No UI framework, state library, or backend is used.
+No UI framework, state library, or app-owned backend is used.
 
 ## Run locally
 
@@ -122,18 +123,19 @@ src/
   data/
     lessons.ts            25 lessons, 8 modules, and quiz questions
     patterns.ts           22 pattern cards
-    problems/             12 labs: starter code, tests, and solutions
+    problems/             12 labs with JavaScript, Java, and C# variants
   lib/
     progress.tsx          localStorage-backed progress context
     router.tsx            Minimal hash router
-    runner.ts             Web Worker test runner
+    runner.ts             JavaScript worker and Wandbox Java/C# runner
   pages/                  Dashboard, roadmap, lesson, pattern lab, practice, quiz
   styles.css              Complete app styling
 ```
 
 ## Notes and limitations
 
-- Progress is stored only in the current browser profile. Clearing site data resets it.
-- Labs are JavaScript exercises focused on design structure. They do not test performance, persistence, or real concurrency.
-- Lab code executes in an isolated Web Worker, not a secure sandbox. Only run code you trust.
+- Progress and saved code are stored only in the current browser profile. Clearing site data resets them.
+- Labs are design exercises focused on structure and contracts. They do not test performance, persistence, or real concurrency.
+- JavaScript code executes in an isolated Web Worker, not a secure sandbox. Only run code you trust.
+- Java and C# code is sent to the public Wandbox service for compilation and execution. It needs a network connection, has no API key or account, and the first run can take a few seconds. Do not submit sensitive code. Public-service availability and rate limits apply.
 - The Vite production build reports a large chunk warning because CodeMirror and Markdown rendering are bundled eagerly. Splitting those routes with dynamic imports would remove the warning if needed.

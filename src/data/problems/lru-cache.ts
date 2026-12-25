@@ -1,6 +1,6 @@
-import type { Problem } from "../../types";
+import type { ProblemSource } from "../../types";
 
-export const lruCache: Problem = {
+export const lruCache: ProblemSource = {
   id: "lru-cache",
   title: "Design LRU Cache",
   kind: "LLD Problem",

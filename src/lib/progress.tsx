@@ -1,7 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import type { LanguageId } from "../types";
 
 const STORAGE_KEY = "lld-lab-progress-v1";
+
+export function codeStorageKey(problemId: string, language: LanguageId): string {
+  return language === "javascript" ? problemId : problemId + ":" + language;
+}
 
 export interface QuizScore {
   score: number;
@@ -15,6 +20,7 @@ export interface ProgressState {
   codeByProblem: Record<string, string>;
   lastLesson?: string;
   lastProblem?: string;
+  lastLanguage?: LanguageId;
 }
 
 const EMPTY_STATE: ProgressState = {
@@ -36,6 +42,12 @@ function loadProgress(): ProgressState {
       codeByProblem: parsed.codeByProblem && typeof parsed.codeByProblem === "object" ? parsed.codeByProblem : {},
       lastLesson: typeof parsed.lastLesson === "string" ? parsed.lastLesson : undefined,
       lastProblem: typeof parsed.lastProblem === "string" ? parsed.lastProblem : undefined,
+      lastLanguage:
+        parsed.lastLanguage === "javascript" ||
+        parsed.lastLanguage === "java" ||
+        parsed.lastLanguage === "csharp"
+          ? parsed.lastLanguage
+          : undefined,
     };
   } catch {
     return EMPTY_STATE;
@@ -47,9 +59,10 @@ interface ProgressContextValue {
   markLessonComplete: (lessonId: string, complete: boolean) => void;
   markProblemSolved: (problemId: string) => void;
   setQuizScore: (moduleId: string, score: number, total: number) => void;
-  saveCode: (problemId: string, code: string) => void;
+  saveCode: (problemId: string, language: LanguageId, code: string) => void;
   setLastLesson: (lessonId: string) => void;
   setLastProblem: (problemId: string) => void;
+  setLastLanguage: (language: LanguageId) => void;
   resetProgress: () => void;
 }
 
@@ -96,11 +109,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const saveCode = useCallback((problemId: string, code: string) => {
-    setProgress((prev) => ({
-      ...prev,
-      codeByProblem: { ...prev.codeByProblem, [problemId]: code },
-    }));
+  const saveCode = useCallback((problemId: string, language: LanguageId, code: string) => {
+    const key = codeStorageKey(problemId, language);
+    setProgress((prev) => {
+      if (prev.codeByProblem[key] === code) return prev;
+      return {
+        ...prev,
+        codeByProblem: { ...prev.codeByProblem, [key]: code },
+      };
+    });
   }, []);
 
   const setLastLesson = useCallback((lessonId: string) => {
@@ -109,6 +126,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const setLastProblem = useCallback((problemId: string) => {
     setProgress((prev) => (prev.lastProblem === problemId ? prev : { ...prev, lastProblem: problemId }));
+  }, []);
+
+  const setLastLanguage = useCallback((language: LanguageId) => {
+    setProgress((prev) => (prev.lastLanguage === language ? prev : { ...prev, lastLanguage: language }));
   }, []);
 
   const resetProgress = useCallback(() => {
@@ -124,9 +145,20 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       saveCode,
       setLastLesson,
       setLastProblem,
+      setLastLanguage,
       resetProgress,
     }),
-    [progress, markLessonComplete, markProblemSolved, setQuizScore, saveCode, setLastLesson, setLastProblem, resetProgress]
+    [
+      progress,
+      markLessonComplete,
+      markProblemSolved,
+      setQuizScore,
+      saveCode,
+      setLastLesson,
+      setLastProblem,
+      setLastLanguage,
+      resetProgress,
+    ]
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

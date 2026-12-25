@@ -1,5 +1,14 @@
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 export type Priority = "High" | "Medium" | "Low";
+export type LanguageId = "javascript" | "java" | "csharp";
+
+export interface CodeVariant {
+  file: string;
+  starterCode: string;
+  testCode: string;
+  solutionCode: string;
+  note?: string;
+}
 
 export interface Lesson {
   id: string;
@@ -35,7 +44,7 @@ export interface TestCase {
   name: string;
 }
 
-export interface Problem {
+export interface ProblemSource {
   id: string;
   title: string;
   kind: "LLD Problem" | "Pattern Drill";
@@ -53,6 +62,10 @@ export interface Problem {
   testCode: string;
   solutionCode: string;
   relatedLesson?: string;
+}
+
+export interface Problem extends ProblemSource {
+  languages: Record<LanguageId, CodeVariant>;
 }
 
 export interface Pattern {

@@ -3311,6 +3311,57 @@ button {
   border-bottom: 1px solid var(--navy-line);
 }
 
+.editor-bar {
+  flex-wrap: wrap;
+}
+
+.language-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: #0a1424;
+  border: 1px solid #233a5e;
+  border-radius: 6px;
+}
+
+.language-tab {
+  padding: 5px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #8ea3c3;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.language-tab:hover {
+  color: #fff;
+}
+
+.language-tab.is-active {
+  background: #1b3158;
+  color: #fff;
+}
+
+.editor-bar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.editor-note {
+  margin: 0;
+  padding: 8px 14px;
+  background: #0e1c33;
+  border-bottom: 1px solid var(--navy-line);
+  color: #9fb3d1;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
 .editor-file {
   display: flex;
   align-items: center;
@@ -3523,6 +3574,16 @@ button {
 .test-pill.is-fail {
   background: var(--red-soft);
   color: var(--red);
+}
+
+.runner-note {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  background: var(--paper-deep);
+  border-radius: 5px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
 }
 
 .run-error {

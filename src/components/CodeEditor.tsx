@@ -1,11 +1,22 @@
 import { useEffect, useRef } from "react";
 import { basicSetup } from "codemirror";
 import { javascript } from "@codemirror/lang-javascript";
+import { java } from "@codemirror/lang-java";
+import { csharp } from "@replit/codemirror-lang-csharp";
+import { Compartment } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { indentWithTab } from "@codemirror/commands";
 import { keymap } from "@codemirror/view";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
+import type { LanguageSupport } from "@codemirror/language";
 import { tags } from "@lezer/highlight";
+import type { LanguageId } from "../types";
+
+function languageExtension(language: LanguageId): LanguageSupport {
+  if (language === "java") return java();
+  if (language === "csharp") return csharp();
+  return javascript();
+}
 
 const editorTheme = EditorView.theme(
   {
@@ -84,6 +95,7 @@ const highlightStyle = HighlightStyle.define([
 interface CodeEditorProps {
   value: string;
   onChange: (value: string) => void;
+  language?: LanguageId;
   readOnly?: boolean;
   minHeight?: number;
   maxHeight?: number;
@@ -93,6 +105,7 @@ interface CodeEditorProps {
 export function CodeEditor({
   value,
   onChange,
+  language = "javascript",
   readOnly = false,
   minHeight = 420,
   maxHeight,
@@ -101,6 +114,7 @@ export function CodeEditor({
   const hostRef = useRef<HTMLDivElement | null>(null);
   const viewRef = useRef<EditorView | null>(null);
   const onChangeRef = useRef(onChange);
+  const languageCompartment = useRef(new Compartment()).current;
   onChangeRef.current = onChange;
 
   useEffect(() => {
@@ -110,7 +124,7 @@ export function CodeEditor({
       doc: value,
       extensions: [
         basicSetup,
-        javascript(),
+        languageCompartment.of(languageExtension(language)),
         editorTheme,
         syntaxHighlighting(highlightStyle),
         EditorView.lineWrapping,
@@ -143,6 +157,14 @@ export function CodeEditor({
       });
     }
   }, [value]);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    view.dispatch({
+      effects: languageCompartment.reconfigure(languageExtension(language)),
+    });
+  }, [language, languageCompartment]);
 
   useEffect(() => {
     const view = viewRef.current;
