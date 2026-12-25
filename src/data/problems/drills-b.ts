@@ -1,6 +1,6 @@
-import type { Problem } from "../../types";
+import type { ProblemSource } from "../../types";
 
-export const decoratorCoffee: Problem = {
+export const decoratorCoffee: ProblemSource = {
   id: "decorator-coffee",
   title: "Decorator: Coffee Add-ons",
   kind: "Pattern Drill",
@@ -128,7 +128,7 @@ class CaramelDecorator {
 }`,
 };
 
-export const strategyPayment: Problem = {
+export const strategyPayment: ProblemSource = {
   id: "strategy-payment",
   title: "Strategy: Payment Methods",
   kind: "Pattern Drill",
@@ -278,7 +278,7 @@ class Checkout {
 }`,
 };
 
-export const observerEventBus: Problem = {
+export const observerEventBus: ProblemSource = {
   id: "observer-event-bus",
   title: "Observer: Event Bus",
   kind: "Pattern Drill",

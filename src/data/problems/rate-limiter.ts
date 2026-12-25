@@ -1,6 +1,6 @@
-import type { Problem } from "../../types";
+import type { ProblemSource } from "../../types";
 
-export const rateLimiter: Problem = {
+export const rateLimiter: ProblemSource = {
   id: "rate-limiter",
   title: "Design Rate Limiter",
   kind: "LLD Problem",

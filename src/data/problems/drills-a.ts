@@ -1,6 +1,6 @@
-import type { Problem } from "../../types";
+import type { ProblemSource } from "../../types";
 
-export const singletonLogger: Problem = {
+export const singletonLogger: ProblemSource = {
   id: "singleton-logger",
   title: "Singleton: Shared Logger",
   kind: "Pattern Drill",
@@ -95,7 +95,7 @@ test("getLogs returns a defensive copy", () => {
 }`,
 };
 
-export const builderPizza: Problem = {
+export const builderPizza: ProblemSource = {
   id: "builder-pizza",
   title: "Builder: Pizza Orders",
   kind: "Pattern Drill",
@@ -225,7 +225,7 @@ class PizzaBuilder {
 }`,
 };
 
-export const factoryNotification: Problem = {
+export const factoryNotification: ProblemSource = {
   id: "factory-notification",
   title: "Factory: Notification Channels",
   kind: "Pattern Drill",

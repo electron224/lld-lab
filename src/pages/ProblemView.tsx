@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { LanguageId } from "../types";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -17,26 +18,39 @@ import { CodeEditor } from "../components/CodeEditor";
 import { getLesson } from "../data/lessons";
 import { extractTestNames, getProblem } from "../data/problems";
 import { Link } from "../lib/router";
-import { useProgress } from "../lib/progress";
+import { codeStorageKey, useProgress } from "../lib/progress";
 import { runTests } from "../lib/runner";
 import type { RunResult } from "../lib/runner";
 
+const LANGUAGE_OPTIONS: { id: LanguageId; label: string }[] = [
+  { id: "javascript", label: "JavaScript" },
+  { id: "java", label: "Java" },
+  { id: "csharp", label: "C#" },
+];
+
 export function ProblemView({ problemId }: { problemId: string }) {
   const problem = getProblem(problemId);
-  const { progress, saveCode, markProblemSolved, setLastProblem } = useProgress();
+  const { progress, saveCode, markProblemSolved, setLastProblem, setLastLanguage } = useProgress();
+  const initialLanguage: LanguageId = progress.lastLanguage ?? "javascript";
 
-  const [code, setCode] = useState(() =>
-    problem ? progress.codeByProblem[problem.id] ?? problem.starterCode : ""
-  );
+  const [language, setLanguage] = useState<LanguageId>(initialLanguage);
+  const [code, setCode] = useState(() => {
+    if (!problem) return "";
+    return (
+      progress.codeByProblem[codeStorageKey(problem.id, initialLanguage)] ??
+      problem.languages[initialLanguage].starterCode
+    );
+  });
   const [running, setRunning] = useState(false);
   const [runResult, setRunResult] = useState<RunResult | null>(null);
   const [revealedHints, setRevealedHints] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const variant = problem ? problem.languages[language] : undefined;
   const testNames = useMemo(
-    () => (problem ? extractTestNames(problem.testCode) : []),
-    [problem]
+    () => (variant ? extractTestNames(variant.testCode) : []),
+    [variant]
   );
 
   useEffect(() => {
@@ -45,15 +59,15 @@ export function ProblemView({ problemId }: { problemId: string }) {
 
   useEffect(() => {
     if (!problem) return;
-    const timer = window.setTimeout(() => saveCode(problem.id, code), 400);
+    const timer = window.setTimeout(() => saveCode(problem.id, language, code), 400);
     return () => window.clearTimeout(timer);
-  }, [code, problem, saveCode]);
+  }, [code, language, problem, saveCode]);
 
   const handleRun = useCallback(async () => {
-    if (!problem || running) return;
+    if (!problem || !variant || running) return;
     setRunning(true);
     setRunResult(null);
-    const result = await runTests(code, problem.testCode);
+    const result = await runTests(code, variant.testCode, language);
     setRunResult(result);
     setRunning(false);
     if (
@@ -63,7 +77,7 @@ export function ProblemView({ problemId }: { problemId: string }) {
     ) {
       markProblemSolved(problem.id);
     }
-  }, [problem, running, code, markProblemSolved]);
+  }, [problem, variant, running, code, language, markProblemSolved]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -76,7 +90,7 @@ export function ProblemView({ problemId }: { problemId: string }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [handleRun]);
 
-  if (!problem) {
+  if (!problem || !variant) {
     return (
       <div className="page">
         <div className="empty-state">
@@ -96,20 +110,38 @@ export function ProblemView({ problemId }: { problemId: string }) {
     !!runResult && !runResult.error && resultTotal > 0 && passedCount === resultTotal;
   const relatedLesson = problem.relatedLesson ? getLesson(problem.relatedLesson) : undefined;
 
+  const languageLabel =
+    LANGUAGE_OPTIONS.find((option) => option.id === language)?.label ?? "JavaScript";
+
+  const handleLanguageChange = (next: LanguageId) => {
+    if (next === language) return;
+    saveCode(problem.id, language, code);
+    const nextVariant = problem.languages[next];
+    setLanguage(next);
+    setCode(
+      progress.codeByProblem[codeStorageKey(problem.id, next)] ?? nextVariant.starterCode
+    );
+    setLastLanguage(next);
+    setRunResult(null);
+    setRevealedHints(0);
+    setShowSolution(false);
+    setCopied(false);
+  };
+
   const handleReset = () => {
     const confirmed = window.confirm(
       "Reset the editor to the starter code? Your current code will be replaced."
     );
     if (!confirmed) return;
-    setCode(problem.starterCode);
-    saveCode(problem.id, problem.starterCode);
+    setCode(variant.starterCode);
+    saveCode(problem.id, language, variant.starterCode);
     setRunResult(null);
     setRevealedHints(0);
   };
 
   const handleCopySolution = async () => {
     try {
-      await navigator.clipboard.writeText(problem.solutionCode);
+      await navigator.clipboard.writeText(variant.solutionCode);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -122,8 +154,8 @@ export function ProblemView({ problemId }: { problemId: string }) {
       "Replace your current editor code with the reference solution?"
     );
     if (!confirmed) return;
-    setCode(problem.solutionCode);
-    saveCode(problem.id, problem.solutionCode);
+    setCode(variant.solutionCode);
+    saveCode(problem.id, language, variant.solutionCode);
     setShowSolution(false);
     setRunResult(null);
   };
@@ -260,21 +292,44 @@ export function ProblemView({ problemId }: { problemId: string }) {
         <div className="problem-right">
           <section className="editor-shell">
             <div className="editor-bar">
-              <div className="editor-file">
-                <span className="file-dot" aria-hidden="true" />
-                solution.js
-                <small>JavaScript</small>
+              <div className="language-tabs" role="tablist" aria-label="Code language">
+                {LANGUAGE_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={language === option.id}
+                    className={"language-tab" + (language === option.id ? " is-active" : "")}
+                    onClick={() => handleLanguageChange(option.id)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
               </div>
-              <button
-                type="button"
-                className="editor-reset"
-                onClick={handleReset}
-                title="Reset to starter code"
-              >
-                <RotateCcw size={13} /> Reset
-              </button>
+              <div className="editor-bar-meta">
+                <div className="editor-file">
+                  <span className="file-dot" aria-hidden="true" />
+                  {variant.file}
+                  <small>{languageLabel}</small>
+                </div>
+                <button
+                  type="button"
+                  className="editor-reset"
+                  onClick={handleReset}
+                  title="Reset to starter code"
+                >
+                  <RotateCcw size={13} /> Reset
+                </button>
+              </div>
             </div>
-            <CodeEditor value={code} onChange={setCode} minHeight={430} maxHeight={520} />
+            {variant.note && <p className="editor-note">{variant.note}</p>}
+            <CodeEditor
+              value={code}
+              onChange={setCode}
+              language={language}
+              minHeight={430}
+              maxHeight={520}
+            />
             <div className="editor-footer">
               <span className="editor-kbd">
                 <kbd>⌘</kbd><kbd>Enter</kbd> to run
@@ -319,7 +374,7 @@ export function ProblemView({ problemId }: { problemId: string }) {
                   </button>
                 </div>
               </div>
-              <pre className="solution-code"><code>{problem.solutionCode}</code></pre>
+              <pre className="solution-code"><code>{variant.solutionCode}</code></pre>
             </section>
           )}
 
@@ -354,6 +409,13 @@ export function ProblemView({ problemId }: { problemId: string }) {
                   <span>This lab is marked solved. Compare your design with the reference solution if you have not yet.</span>
                 </div>
               </div>
+            )}
+
+            {language !== "javascript" && (
+              <p className="runner-note">
+                {languageLabel} tests run remotely through the public Wandbox compiler service.
+                The first run can take a few seconds.
+              </p>
             )}
 
             <div className="test-list">

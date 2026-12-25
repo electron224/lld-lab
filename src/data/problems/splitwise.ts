@@ -1,6 +1,6 @@
-import type { Problem } from "../../types";
+import type { ProblemSource } from "../../types";
 
-export const splitwise: Problem = {
+export const splitwise: ProblemSource = {
   id: "splitwise",
   title: "Design Splitwise",
   kind: "LLD Problem",
