@@ -2,6 +2,8 @@
 
 An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, and interview problem solving in the browser. It includes 25 short lessons, 22 pattern cards, 12 coding labs, and 8 module quizzes.
 
+**Live demo:** [lld-lab-three.vercel.app](https://lld-lab-three.vercel.app)
+
 The curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook.
 
 ![LLD Lab dashboard](docs/dashboard.png)
@@ -91,6 +93,8 @@ npm run preview   # serve the production build locally
 ```
 
 ## Deploy to Vercel
+
+The live site is deployed at [lld-lab-three.vercel.app](https://lld-lab-three.vercel.app) from the `electron6/lld-lab` Vercel project.
 
 This is a standard Vite static site. Import the repository in Vercel and use:
 
