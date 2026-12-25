@@ -1,0 +1,135 @@
+# LLD Lab
+
+An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, and interview problem solving in the browser. It includes 25 short lessons, 22 pattern cards, 12 coding labs, and 8 module quizzes.
+
+The curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook.
+
+![LLD Lab dashboard](docs/dashboard.png)
+
+## Why this exists
+
+Reading about design patterns is not the same as applying them. LLD Lab turns the course roadmap into a practice loop:
+
+1. Read a focused lesson on the concept.
+2. Review the pattern card that fixes a specific design pain.
+3. Open a coding lab, implement the contract, and run automated checks in the browser.
+4. Take the module quiz and revisit weak areas.
+
+All progress is stored locally in the browser. There is no account, backend, or data collection.
+
+> **Note:** This is an independent learning project and is not affiliated with AlgoMaster.io. The course structure and topic order are based on the AlgoMaster.io Low-Level Design course. Lesson explanations, diagrams, coding labs, and quiz questions are original.
+
+## Features
+
+- **25 focused lessons** across 8 modules, from OOP fundamentals to machine coding and concurrency.
+- **12 runnable labs**: 6 full LLD problems and 6 pattern drills. Each lab includes requirements, examples, hints, automated checks, and a reference solution.
+- **Safe in-browser execution**: user code runs in a Web Worker with a timeout, so an infinite loop does not freeze the page.
+- **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, and trade-offs.
+- **8 module quizzes** with 38 questions and explanations for every answer.
+- **Progress tracking**: completed lessons, solved labs, quiz scores, and last position persist in `localStorage`.
+- **Responsive workbook UI**: blueprint-style diagrams, a desktop sidebar, a mobile navigation drawer, and a CodeMirror editor.
+- **Hash-based routing**: static hosting works without server rewrite rules.
+
+## Screenshots
+
+The coding workspace with the Parking Lot reference solution and all 8 checks passing:
+
+![Design Parking Lot workspace](docs/practice.png)
+
+The pattern reference library:
+
+![Pattern Lab](docs/patterns.png)
+
+## Curriculum
+
+| Module | Lessons | Focus |
+| --- | --- | --- |
+| 01 Foundations | 2 | LLD interview formats, requirements, design process |
+| 02 OOP Fundamentals | 5 | Classes, encapsulation, abstraction, inheritance, polymorphism |
+| 03 Class Relationships | 2 | Association, aggregation, composition, dependency, realization |
+| 04 Design Principles | 3 | DRY, KISS, YAGNI, coupling and cohesion, composition |
+| 05 SOLID Principles | 5 | SRP, OCP, LSP, ISP, DIP |
+| 06 UML Essentials | 2 | Class, sequence, and state diagrams |
+| 07 Design Patterns | 4 | Creational, structural, behavioral, and pattern selection |
+| 08 Interview Playbook | 2 | Machine coding, concurrency, clean code, communication |
+
+### Labs
+
+**LLD problems:** Tic-Tac-Toe, LRU Cache, Rate Limiter, Parking Lot, Vending Machine, Splitwise.
+
+**Pattern drills:** Factory Notification, Builder Pizza, Singleton Logger, Decorator Coffee, Strategy Payment, Observer Event Bus.
+
+### Pattern library
+
+22 cards across 5 creational, 7 structural, and 10 behavioral patterns. Each card explains the design pain first, then the pattern, code shape, when to use it, and its trade-offs.
+
+## Tech stack
+
+- [Vite 8](https://vite.dev/) and [React 19](https://react.dev/) with TypeScript 7
+- Custom CSS for the workbook and blueprint visual system
+- [CodeMirror 6](https://codemirror.net/) for the coding editor
+- `react-markdown`, `remark-gfm`, and `rehype-highlight` for lesson content
+- `lucide-react` for icons
+- A Web Worker test runner for executing and checking lab submissions
+
+No UI framework, state library, or backend is used.
+
+## Run locally
+
+Requires Node.js `20.19+` or `22.12+`.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the URL printed by Vite (default `http://localhost:5173`).
+
+```bash
+npm run build     # type-check and build to dist/
+npm run preview   # serve the production build locally
+```
+
+## Deploy to Vercel
+
+This is a standard Vite static site. Import the repository in Vercel and use:
+
+- **Framework preset:** Vite
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Environment variables:** none
+
+You can also deploy from the command line:
+
+```bash
+npm i -g vercel
+vercel
+```
+
+Because the app uses hash routing (`/#/practice/parking-lot`), no SPA rewrite configuration is required.
+
+## Project structure
+
+```text
+src/
+  App.tsx                 Hash-route shell and page routing
+  components/             Sidebar, topbar, CodeMirror editor, blueprint diagram
+  content/                Markdown lesson content
+  data/
+    lessons.ts            25 lessons, 8 modules, and quiz questions
+    patterns.ts           22 pattern cards
+    problems/             12 labs: starter code, tests, and solutions
+  lib/
+    progress.tsx          localStorage-backed progress context
+    router.tsx            Minimal hash router
+    runner.ts             Web Worker test runner
+  pages/                  Dashboard, roadmap, lesson, pattern lab, practice, quiz
+  styles.css              Complete app styling
+```
+
+## Notes and limitations
+
+- Progress is stored only in the current browser profile. Clearing site data resets it.
+- Labs are JavaScript exercises focused on design structure. They do not test performance, persistence, or real concurrency.
+- Lab code executes in an isolated Web Worker, not a secure sandbox. Only run code you trust.
+- The Vite production build reports a large chunk warning because CodeMirror and Markdown rendering are bundled eagerly. Splitting those routes with dynamic imports would remove the warning if needed.
