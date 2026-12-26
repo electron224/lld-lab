@@ -2,12 +2,19 @@ export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 export type Priority = "High" | "Medium" | "Low";
 export type LanguageId = "javascript" | "java" | "csharp";
 
+export interface Example {
+  input: string;
+  output: string;
+  note?: string;
+}
+
 export interface CodeVariant {
   file: string;
   starterCode: string;
   testCode: string;
   solutionCode: string;
   note?: string;
+  examples?: Example[];
 }
 
 export interface Lesson {
@@ -55,7 +62,7 @@ export interface ProblemSource {
   summary: string;
   description: string;
   requirements: string[];
-  examples?: { input: string; output: string; note?: string }[];
+  examples?: Example[];
   hints: string[];
   concepts: string[];
   starterCode: string;
