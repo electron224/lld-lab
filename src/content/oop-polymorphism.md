@@ -33,7 +33,7 @@ function totalArea(shapes) {
 
 `totalArea` does not check types. Adding `Triangle` does not change it.
 
-## Why `if (type === ...)` is a warning sign
+## Why type checks are a warning sign
 
 ~~~js
 // brittle: every new type edits this function
@@ -44,13 +44,13 @@ function price(vehicle) {
 }
 ~~~
 
-Replace the conditional with polymorphic objects or a map of strategies. The conditional might still exist in one factory function that creates the right object, but it stops spreading through the domain.
+Replace the conditional with polymorphic objects or a map of strategies. The conditional might still exist in one factory method or function that creates the right object, but it stops spreading through the domain.
 
 ## Parametric and ad-hoc polymorphism
 
-- **Parametric:** one function works for any payload; JavaScript generics via TypeScript `<T>` or built-in array methods.
-- **Ad-hoc:** operator overloading or method overloads (limited in JavaScript).
-- **Dynamic dispatch:** the runtime selects the method implementation by object type, which is what ordinary JS method calls use.
+- **Parametric:** one method works for any payload; generics (`<T>` in Java, C#, and TypeScript) or built-in collection operations.
+- **Ad-hoc:** operator overloading or method overloads; support varies by language.
+- **Dynamic dispatch:** the runtime selects the method implementation by object type, which is what ordinary calls use in JavaScript, Java, and C#.
 
 ## Practical LLD use
 

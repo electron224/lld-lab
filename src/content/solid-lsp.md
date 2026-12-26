@@ -2,7 +2,7 @@
 
 **Objects of a subclass must be usable wherever the base class is expected, without breaking the program.** A subclass may specialize behavior, but it must honor the base contract.
 
-## Classic violation: Square extends Rectangle
+## Classic violation: Square inheriting from Rectangle
 
 ~~~js
 class Rectangle {
@@ -17,7 +17,7 @@ class Square extends Rectangle {
 }
 ~~~
 
-A function that expects a rectangle may set width and height independently, then assert `area === width * height`. `Square` silently breaks that expectation. The is-a statement "a square is a rectangle" is mathematically true but behaviorally wrong for mutable setters.
+Code that expects a rectangle may set width and height independently, then assert that area equals width × height. `Square` silently breaks that expectation. The is-a statement "a square is a rectangle" is mathematically true but behaviorally wrong for mutable setters.
 
 Better: make `Shape` the abstraction with `area()`, and let `Rectangle` and `Square` be siblings.
 

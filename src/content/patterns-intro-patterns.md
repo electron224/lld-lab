@@ -26,13 +26,13 @@ Start from the **pain**, not the pattern name:
 ## When NOT to use patterns
 
 - No concrete axis of change exists yet (YAGNI).
-- A simple function or map solves the problem.
+- A simple helper method or lookup table solves the problem.
 - The pattern adds layers that obscure the domain.
 - You cannot explain what would break without it.
 
 ## A note on Singleton
 
-Singleton is popular and often overused. It introduces global state, complicates testing, and hides dependencies. In an interview, prefer passing one shared instance via constructor injection (a plain object created once) unless the prompt explicitly requires a single access point such as `Logger.getInstance()`.
+Singleton is popular and often overused. It introduces global state, complicates testing, and hides dependencies. In an interview, prefer passing one shared instance via constructor injection unless the prompt explicitly requires a single global access point such as a shared logger.
 
 ## How to study each pattern
 

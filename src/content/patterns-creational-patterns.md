@@ -51,7 +51,7 @@ class PizzaBuilder {
 }
 ~~~
 
-**Use when:** telescoping constructors or validation at build time. **Trade-off:** more code than a plain object literal.
+**Use when:** telescoping constructors or validation at build time. **Trade-off:** more code than a simple data object.
 
 ## Prototype
 

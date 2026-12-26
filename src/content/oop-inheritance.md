@@ -60,7 +60,7 @@ The real problem is that `Bird` assumed every bird flies. Split flying into a se
 
 ## Prefer composition for "has-a" and pluggable behavior
 
-If a `Car` has an engine and that engine might be electric or petrol, do not create `ElectricCar extends Car` and `PetrolCar extends Car`. Put an engine object in the car.
+If a `Car` has an engine and that engine might be electric or petrol, do not create an `ElectricCar` subclass and a `PetrolCar` subclass of `Car`. Put an engine object in the car.
 
 ~~~js
 class Car {

@@ -32,7 +32,7 @@ class FakeGateway extends PaymentGateway {
 }
 ~~~
 
-In Java/C#/TypeScript this is `implements SomeInterface`. In UML the line is dashed with a hollow triangle pointing at the interface. In JavaScript, the "interface" is often a base class, a documented contract, or a TypeScript `interface` that disappears at runtime.
+Realization is written differently by language: Java uses `implements SomeInterface`, C# lists the interface after `:` (for example `class StripeGateway : IPaymentGateway`), and JavaScript often uses a base class, a documented shape, or a TypeScript `interface` that disappears at runtime. In UML the line is dashed with a hollow triangle pointing at the interface.
 
 ## Why this distinction matters
 
@@ -48,8 +48,8 @@ Dependencies should point toward stable abstractions, not volatile details. That
 | Relationship | Lifetime | Typical code |
 | --- | --- | --- |
 | Association | long-lived reference, independent | field assigned in constructor |
-| Aggregation | whole has parts, parts outlive | array/field passed in |
+| Aggregation | whole has parts, parts outlive | collection/field passed in |
 | Composition | whole owns parts | field created inside whole |
 | Dependency | temporary | method parameter or local |
-| Realization | is-a contract | `implements` / subclass of interface |
-| Inheritance | is-a class | `extends` |
+| Realization | is-a contract | `implements` / `:` / subclass of interface |
+| Inheritance | is-a class | `extends` / `:` |

@@ -13,7 +13,7 @@ function discountFor(customer, amount) {
 }
 ~~~
 
-Every new customer type edits this function and risks breaking existing rules.
+Every new customer type edits this logic and risks breaking existing rules.
 
 ## Fix: isolate the axis of variation
 
