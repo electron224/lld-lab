@@ -28,7 +28,7 @@ class NotificationService {
 }
 ~~~
 
-`NotificationService` depends on the method `send(recipient, message)`, not on email details. In JavaScript this is structural: any object with a compatible `send` method satisfies the contract. In Java or C# you would declare an interface explicitly:
+`NotificationService` depends on the method `send(recipient, message)`, not on email details. In languages with structural typing, such as JavaScript, any object with a compatible `send` method satisfies the contract. In languages with nominal interfaces, such as Java and C#, declare the contract explicitly:
 
 ~~~java
 interface NotificationChannel {
@@ -45,7 +45,7 @@ interface NotificationChannel {
 | Inheritance | A class can implement many | Single inheritance |
 | Use when | Unrelated types share behavior | Subclasses share core logic |
 
-In modern Java, C# and TypeScript, interfaces plus default methods cover many cases that once needed abstract classes. In JavaScript, define a base class or document the expected method shape.
+Interfaces with default methods cover many cases that once needed abstract classes. In languages without explicit interfaces, use a base class or document the expected method shape.
 
 ## Programming to an interface
 

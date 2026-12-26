@@ -54,15 +54,15 @@ Now the only way to change balance is through methods that enforce the rules. Th
 
 Prefer telling an object to do something over pulling its data out and deciding for it.
 
-- Leaky: `if (spot.getVehicle() === null) spot.setVehicle(car);`
+- Leaky: check whether `spot.getVehicle()` is null, then call `spot.setVehicle(car)`.
 - Better: `spot.assign(car);`
 
 The second version keeps the "spot is free" check inside `ParkingSpot`, where it belongs.
 
-## Encapsulation in JavaScript
+## Encapsulation in practice
 
-- Use `#private` fields for state that must not be touched from outside.
-- Return copies of arrays and maps (`[...items]`, `new Map(index)`) so callers cannot mutate internals.
+- Keep fields private and mutate them only through methods that enforce invariants.
+- Return defensive copies of collections so callers cannot mutate internal state.
 - Do not provide setters for every field by reflex. Each setter is a public mutation path that needs validation.
 
 > **Rule:** If a class has getters and setters for every field and no behavior, it is a data bag, not a designed object.

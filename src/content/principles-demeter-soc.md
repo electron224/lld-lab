@@ -9,7 +9,7 @@ An object should talk only to its direct collaborators. Avoid reaching through o
 const city = order.getCustomer().getAddress().getCity();
 ~~~
 
-If `Address` changes its `getCity()` method, `Order` callers break too. The chain also reveals too much structure.
+If `Address` changes how it exposes the city, `Order` callers break too. The chain also reveals too much structure.
 
 Better:
 
@@ -26,7 +26,7 @@ Discouraged: `a.getB().getC().doSomething()`.
 
 ### Nuance
 
-Demeter is a heuristic, not a ban on chaining. `array.filter(...).map(...)` is fine because it returns a new collection, not hidden internals. The problem is coupling to the *shape* of a distant object.
+Demeter is a heuristic, not a ban on chaining. Chaining a collection transformation, such as filtering and mapping into a new collection, is fine because it returns a new collection, not hidden internals. The problem is coupling to the *shape* of a distant object.
 
 ## Separation of concerns
 

@@ -32,7 +32,7 @@ class BankAccount {
 ~~~
 
 - The private `balance` field is state owned by the object.
-- `deposit` and `withdraw` are behavior that protect the invariant "balance never goes negative".
+- Deposit and withdraw operations are behavior that protect the invariant "balance never goes negative".
 - Two instances with the same balance are still distinct objects.
 
 ## Cohesion test
@@ -56,7 +56,7 @@ Use an enum for game status, order state, or vehicle type when the set is fixed.
 
 ## Records vs entities
 
-- **Value object:** equality is based on fields. Example: `Money(100, "USD")`.
+- **Value object:** equality is based on fields. Example: a `Money` value object with an amount and currency.
 - **Entity:** equality is based on identity, even if fields change. Example: a `Ticket` whose status goes from open to closed.
 
 ## When to create a class

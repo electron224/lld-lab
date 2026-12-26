@@ -38,7 +38,7 @@ class AllInOne implements Printer, Scanner, Fax {
 }
 ~~~
 
-Each client depends only on the capability it needs. In JavaScript, the same idea appears as small contract objects passed to constructors:
+Each client depends only on the capability it needs. The same idea applies when a caller needs only one capability:
 
 ~~~js
 function printReport(printer) {
@@ -46,11 +46,11 @@ function printReport(printer) {
 }
 ~~~
 
-`printReport` only needs `print`, so do not pass a giant `officeDevice` object when a small `printer` object would do.
+The report function only needs the print capability, so do not pass a giant `officeDevice` object when a small `printer` contract would do.
 
 ## Warning signs
 
-- Interface methods often throw `UnsupportedOperationException` or `NotImplemented`.
+- Interface methods often throw unsupported-operation exceptions or have placeholder stubs.
 - Implementations have empty no-op methods.
 - Tests need to stub ten methods to test one.
 - A class name is "Service" and it has 20 unrelated public methods.

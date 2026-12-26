@@ -13,7 +13,7 @@ Real systems handle simultaneous requests: two cars entering one spot, two withd
 
 ## Simple defenses
 
-1. **Make critical sections atomic.** In JavaScript single-threaded event loops, races still occur across `await` boundaries; keep state transitions synchronous and avoid yielding between check and act. In Java/C#/Go, use a mutex or synchronized block around the whole check-then-act.
+1. **Make critical sections atomic.** In single-threaded event loops such as JavaScript, races still occur across asynchronous `await` boundaries; keep state transitions synchronous and avoid yielding between check and act. In multithreaded languages such as Java and C#, use a mutex, lock, or synchronized block around the whole check-then-act.
 2. **Lock ordering.** If multiple locks are unavoidable, always acquire them in one global order.
 3. **Atomic state transition.** Move the invariant into the object and expose an operation that either fully succeeds or throws.
 4. **Idempotency / once-only guards.** `if (ticket.closed) throw ...; ticket.closed = true;` inside the same critical section.

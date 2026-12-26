@@ -14,7 +14,7 @@
 - **Correct behavior first.** A simple correct design beats a clever broken one.
 - **Domain logic separate from I/O.** `ParkingLot` should not print directly; a CLI or test harness prints.
 - **Small, readable methods.** One level of abstraction per method.
-- **Explicit errors.** Throw meaningful errors (`InvalidMoveException`, not `undefined`).
+- **Explicit errors.** Throw meaningful errors (`InvalidMoveException`, not a vague or missing error).
 - **Tests as you go.** Write assertions for happy paths and failure paths.
 
 ## A practical checklist before you say "done"
