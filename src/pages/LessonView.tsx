@@ -1,18 +1,27 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import { ArrowLeft, ArrowRight, Check, Clock, ListChecks } from "lucide-react";
 import { getLesson, getModule, lessons, modules } from "../data/lessons";
+import { lessonCodeVariants, localizeLessonContent } from "../data/lessonCode";
+import { LANGUAGE_OPTIONS } from "../lib/languages";
 import { Link } from "../lib/router";
 import { useProgress } from "../lib/progress";
+import type { LanguageId } from "../types";
 
 const TOTAL_LESSONS = modules.reduce((sum, m) => sum + m.lessons.length, 0);
 
 export function LessonView({ lessonId }: { lessonId: string }) {
-  const { progress, markLessonComplete, setLastLesson } = useProgress();
+  const { progress, markLessonComplete, setLastLesson, setLastLanguage } = useProgress();
   const lesson = getLesson(lessonId);
   const mod = lesson ? getModule(lesson.moduleId) : undefined;
+  const language: LanguageId = progress.lastLanguage ?? "javascript";
+  const variants = lesson ? lessonCodeVariants[lesson.id] : undefined;
+  const localizedContent = useMemo(
+    () => (lesson ? localizeLessonContent(lesson.content, language, variants) : ""),
+    [lesson, language, variants]
+  );
 
   useEffect(() => {
     if (lesson) setLastLesson(lesson.id);
@@ -37,6 +46,8 @@ export function LessonView({ lessonId }: { lessonId: string }) {
   const modDone = mod.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
   const quiz = progress.quizScores[mod.id];
   const lessonNumber = mod.lessons.findIndex((l) => l.id === lesson.id) + 1;
+  const hasCodeExamples =
+    !!variants && (variants.java.length > 0 || (variants.javaToCsharp?.length ?? 0) > 0);
 
   return (
     <div className="page lesson-page">
@@ -69,9 +80,35 @@ export function LessonView({ lessonId }: { lessonId: string }) {
             </div>
           </header>
 
+          {hasCodeExamples && (
+            <div className="lesson-code-bar">
+              <span className="mini-label">Code examples</span>
+              <div
+                className="example-language-tabs"
+                role="tablist"
+                aria-label="Lesson code language"
+              >
+                {LANGUAGE_OPTIONS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={language === option.id}
+                    className={
+                      "example-language-tab" + (language === option.id ? " is-active" : "")
+                    }
+                    onClick={() => setLastLanguage(option.id)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="prose">
             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
-              {lesson.content}
+              {localizedContent}
             </ReactMarkdown>
           </div>
 

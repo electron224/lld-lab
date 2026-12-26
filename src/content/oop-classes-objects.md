@@ -31,7 +31,7 @@ class BankAccount {
 }
 ~~~
 
-- `#balance` is state owned by the object.
+- The private `balance` field is state owned by the object.
 - `deposit` and `withdraw` are behavior that protect the invariant "balance never goes negative".
 - Two instances with the same balance are still distinct objects.
 

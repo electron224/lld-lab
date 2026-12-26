@@ -3162,6 +3162,23 @@ button {
   flex-wrap: wrap;
 }
 
+.lesson-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.lesson-code-bar .mini-label {
+  margin-bottom: 0;
+}
+
 .example-language-tabs {
   display: inline-flex;
   gap: 2px;

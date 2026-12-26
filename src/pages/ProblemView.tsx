@@ -21,12 +21,7 @@ import { Link } from "../lib/router";
 import { codeStorageKey, useProgress } from "../lib/progress";
 import { runTests } from "../lib/runner";
 import type { RunResult } from "../lib/runner";
-
-const LANGUAGE_OPTIONS: { id: LanguageId; label: string }[] = [
-  { id: "javascript", label: "JavaScript" },
-  { id: "java", label: "Java" },
-  { id: "csharp", label: "C#" },
-];
+import { LANGUAGE_OPTIONS } from "../lib/languages";
 
 export function ProblemView({ problemId }: { problemId: string }) {
   const problem = getProblem(problemId);
