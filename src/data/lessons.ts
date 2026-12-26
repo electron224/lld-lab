@@ -35,6 +35,12 @@ import concurrency from "../content/playbook-concurrency-clean-code.md?raw";
 
 import introConcurrency from "../content/concurrency-introduction.md?raw";
 
+import { concurrencyPart1 } from "./concurrencyPart1";
+import { concurrencyPart2 } from "./concurrencyPart2";
+import { concurrencyPatterns } from "./concurrencyPatterns";
+import { concurrencySyncProblems } from "./concurrencySyncProblems";
+import { concurrencyPart5 } from "./concurrencyPart5";
+
 function lesson(
   id: string,
   moduleId: string,
@@ -180,6 +186,11 @@ export const lessons: Lesson[] = [
     "Nondeterminism turns check-then-act and read-modify-write into race conditions.",
     "Name shared state and its invariant, then guard the smallest critical section.",
   ]),
+  ...concurrencyPart1.lessons,
+  ...concurrencyPart2.lessons,
+  ...concurrencyPatterns.lessons,
+  ...concurrencySyncProblems.lessons,
+  ...concurrencyPart5.lessons,
 ];
 
 export const modules: Module[] = [
@@ -304,15 +315,145 @@ export const modules: Module[] = [
   {
     id: "concurrency",
     index: "09",
-    title: "Concurrency Essentials",
-    short: "Concurrency",
-    description: "Concurrency versus parallelism, common hazards, and where concurrent execution appears.",
+    title: "Concurrency 101",
+    short: "Concurrency 101",
+    description: "Concurrency versus parallelism, processes, threads, races, and concurrency models.",
     lessons: lessons.filter((l) => l.moduleId === "concurrency"),
     quiz: [
       { id: "c1", question: "What distinguishes concurrency from parallelism?", options: ["Concurrency uses multiple machines; parallelism uses one machine", "Concurrency manages overlapping tasks; parallelism runs tasks at the same instant", "Concurrency applies only to I/O; parallelism applies only to CPU work", "They are identical terms"], answer: 1, explanation: "Concurrency is about interleaving progress on multiple tasks. Parallelism is about simultaneous execution on multiple cores." },
       { id: "c2", question: "Two tasks read the same counter value, both add 1, and both write back. What is the result?", options: ["A deadlock", "A lost update caused by a race condition", "A guaranteed increment by 2", "A livelock"], answer: 1, explanation: "The second write overwrites the first, so the final value can be 1 instead of 2." },
       { id: "c3", question: "A deadlock occurs when:", options: ["Tasks run in a random order but finish", "Tasks wait for each other while holding resources, so none can proceed", "A task starves because other tasks keep winning", "The scheduler uses a single CPU core"], answer: 1, explanation: "Circular waiting on locks or resources stops all involved tasks from making progress." },
       { id: "c4", question: "Why can concurrency improve throughput for an I/O-bound server?", options: ["It removes all contention", "It overlaps waiting periods with work on other requests", "It makes every request use less memory", "It guarantees parallel execution on one core"], answer: 1, explanation: "While one request waits for a database or network, the server can make progress on another request." },
+    ],
+  },
+  {
+    id: "concurrency-lang",
+    index: "10",
+    title: "Concurrency Across Languages",
+    short: "Language Concurrency",
+    description: "Threads, tasks, memory visibility, locks, async composition, channels, and lightweight tasks in JavaScript, Java, and C#.",
+    lessons: lessons.filter((l) => l.moduleId === "concurrency-lang"),
+    quiz: [
+      { id: "cl1", question: "Which JavaScript mechanism provides true shared-memory atomics across workers?", options: ["Promises", "SharedArrayBuffer with Atomics", "async/await", "setTimeout"], answer: 1, explanation: "Workers are isolated. SharedArrayBuffer plus Atomics is the shared-memory path." },
+      { id: "cl2", question: "Why must a wait use a while loop around condition wait?", options: ["The loop makes the code slower", "To handle spurious wakeups and re-check the predicate after waking", "Because locks expire", "To avoid recursion"], answer: 1, explanation: "A wakeup does not prove the predicate is true; re-check after every wakeup." },
+      { id: "cl3", question: "What do Java virtual threads and C# async tasks reduce?", options: ["The need for synchronization", "The cost of waiting on many concurrent tasks", "The number of CPU cores", "The need to handle exceptions"], answer: 1, explanation: "Lightweight tasks multiplex waiting work over a small set of carrier threads or continuations." },
+    ],
+  },
+  {
+    id: "sync-primitives",
+    index: "11",
+    title: "Synchronization Primitives",
+    short: "Primitives",
+    description: "Mutexes, semaphores, condition variables, read-write locks, barriers, and latches.",
+    lessons: lessons.filter((l) => l.moduleId === "sync-primitives"),
+    quiz: [
+      { id: "sp1", question: "A semaphore initialized with 3 permits allows:", options: ["One owner at a time", "Up to three concurrent holders or acquisitions", "Exactly three waiting threads", "No concurrency"], answer: 1, explanation: "The permit count bounds concurrent access; one permit behaves like a mutex." },
+      { id: "sp2", question: "What is the difference between a latch and a barrier?", options: ["A latch is reusable; a barrier fires once", "A latch fires once; a barrier can be reused by a group", "They are identical", "A barrier is only for two threads"], answer: 1, explanation: "CountDownLatch is one-shot; CyclicBarrier can be reused across phases." },
+      { id: "sp3", question: "A read-write lock is most useful when:", options: ["Reads dominate and critical sections are large enough to matter", "Every operation writes shared state", "The lock is never contended", "There is only one task"], answer: 0, explanation: "Multiple readers improve parallelism only when reads dominate and bookkeeping overhead pays off." },
+    ],
+  },
+  {
+    id: "concurrency-hazards",
+    index: "12",
+    title: "Concurrency Challenges",
+    short: "Hazards",
+    description: "Deadlock, livelock, starvation, lost signals, spurious wakeups, leakage, and priority inversion.",
+    lessons: lessons.filter((l) => l.moduleId === "concurrency-hazards"),
+    quiz: [
+      { id: "ch1", question: "Which condition is not required for deadlock?", options: ["Mutual exclusion", "Hold and wait", "Preemption", "Circular wait"], answer: 2, explanation: "Deadlock requires no preemption; holding resources while waiting and a circular wait are among the four conditions." },
+      { id: "ch2", question: "A lost wakeup happens when:", options: ["A signal arrives after the waiter is waiting", "A signal arrives before the waiter waits and the state is not recorded", "Two threads use the same lock", "A task throws an exception"], answer: 1, explanation: "If the predicate is not updated under the lock or recorded, the signal disappears before wait starts." },
+      { id: "ch3", question: "What is livelock?", options: ["A thread keeps running and changing state but no task makes progress", "A thread sleeps forever", "A thread is starved by higher priority", "A lock is acquired twice"], answer: 0, explanation: "Tasks stay active and react to each other without completing useful work; backoff plus bounded retries helps." },
+    ],
+  },
+  {
+    id: "locking-strategies",
+    index: "13",
+    title: "Locking Strategies",
+    short: "Locking",
+    description: "Lock granularity, reentrancy, timed acquisition, optimistic concurrency, and two-phase locking.",
+    lessons: lessons.filter((l) => l.moduleId === "locking-strategies"),
+    quiz: [
+      { id: "lk1", question: "When is optimistic locking a good fit?", options: ["Conflicts are frequent and critical sections are long", "Conflicts are rare and reads dominate", "Data is never shared", "You need a mutex"], answer: 1, explanation: "Optimistic locking retries only when conflicts happen, so it excels when conflicts are rare." },
+      { id: "lk2", question: "What does a reentrant lock allow?", options: ["Any thread to release it", "The current owner to acquire it again without self-deadlock", "Readers and writers at once", "Locking without memory visibility"], answer: 1, explanation: "The owner re-enters and increments its hold count; non-owners still block." },
+      { id: "lk3", question: "Two-phase locking separates:", options: ["Reads and writes", "Growing the lock set and shrinking the lock set", "High and low priority threads", "CPU and I/O work"], answer: 1, explanation: "A transaction acquires locks in the growing phase and releases them in the shrinking phase." },
+    ],
+  },
+  {
+    id: "lock-free",
+    index: "14",
+    title: "Lock-Free Programming",
+    short: "Lock-Free",
+    description: "Compare-and-swap retries and atomic read-modify-write primitives.",
+    lessons: lessons.filter((l) => l.moduleId === "lock-free"),
+    quiz: [
+      { id: "lf1", question: "How does compare-and-swap handle a competing update?", options: ["It blocks the caller until the lock is free", "It returns failure and the caller retries with a fresh read", "It throws an exception", "It drops the update"], answer: 1, explanation: "CAS writes only when the expected value matches; on mismatch the caller retries." },
+      { id: "lf2", question: "Why can atomics fail to protect two related fields?", options: ["Atomics only work on integers", "Atomicity applies to each operation, not the combined invariant", "Atomics disable the scheduler", "They cannot be read"], answer: 1, explanation: "Two separate atomic updates can still be interleaved; use a lock or immutable snapshot to change both together." },
+      { id: "lf3", question: "What is ABA?", options: ["A value changes A to B and back to A, fooling a CAS check", "A lock is acquired twice", "A thread is interrupted", "Two tasks share a queue"], answer: 0, explanation: "A CAS comparing only the value can accept a stale read if the value returned to its old state." },
+    ],
+  },
+  {
+    id: "concurrency-patterns",
+    index: "15",
+    title: "Concurrency Patterns",
+    short: "Concurrency Patterns",
+    description: "Signaling, pools, producer-consumer, reader-writer, futures, fork-join, and double-checked locking.",
+    lessons: lessons.filter((l) => l.moduleId === "concurrency-patterns"),
+    quiz: [
+      { id: "cp1", question: "Which pattern decouples producers and consumers with a bounded buffer?", options: ["Producer-consumer", "Visitor", "Memento", "Fork-join"], answer: 0, explanation: "Producers put work into the buffer and consumers take it; bounds apply backpressure." },
+      { id: "cp2", question: "What does a thread pool bound?", options: ["Queue memory only", "The number of concurrently active workers", "Task failures", "The number of CPU cores"], answer: 1, explanation: "A fixed set of workers limits concurrent execution and protects downstream resources." },
+      { id: "cp3", question: "What is required in double-checked locking?", options: ["A single unchecked read", "Safe publication of the initialized reference plus a locked re-check", "No lock at all", "A queue per thread"], answer: 1, explanation: "The fast check needs safe visibility and the slow path must re-check under the lock." },
+    ],
+  },
+  {
+    id: "sync-problems",
+    index: "16",
+    title: "Synchronization Problems",
+    short: "Sync Problems",
+    description: "Classic interview problems from FooBar and H2O to barbers, philosophers, and Santa Claus.",
+    lessons: lessons.filter((l) => l.moduleId === "sync-problems"),
+    quiz: [
+      { id: "sy1", question: "In dining philosophers, what simple change breaks deadlock?", options: ["Give every philosopher two forks", "Acquire forks in a global order or limit diners", "Use a larger table", "Increase thread priority"], answer: 1, explanation: "Global ordering or limiting seated diners removes circular wait." },
+      { id: "sy2", question: "In the bounded buffer problem, what should a consumer do when the buffer is empty?", options: ["Busy-spin forever", "Wait on notEmpty and re-check", "Drop the lock", "Exit the program"], answer: 1, explanation: "The consumer waits until an item is available, then re-checks the predicate." },
+      { id: "sy3", question: "In the unisex bathroom problem, what predicates guard entry?", options: ["Only room capacity", "Capacity and either empty room or matching gender", "Thread priority", "Only gender"], answer: 1, explanation: "Entry succeeds when the room is not full and is empty or occupied by the same gender." },
+    ],
+  },
+  {
+    id: "concurrency-design",
+    index: "17",
+    title: "Concurrency Design Problems",
+    short: "Concurrency Design",
+    description: "Thread-safe caches, rate limiters, executors, booking, crawlers, pub-sub, and schedulers.",
+    lessons: lessons.filter((l) => l.moduleId === "concurrency-design"),
+    quiz: [
+      { id: "cd1", question: "In a ticket booking design, which state must be atomic?", options: ["Rendering the seat map", "Claiming a seat for one user before confirming", "Sending the email receipt", "Formatting the price"], answer: 1, explanation: "The hold/confirm transition must be atomic so two users cannot reserve the same seat." },
+      { id: "cd2", question: "Why should a web crawler claim URLs atomically?", options: ["To increase page size", "To prevent duplicate fetching by concurrent workers", "To avoid HTTP headers", "To sort URLs"], answer: 1, explanation: "An atomic seen check and insert ensures each URL is assigned once." },
+      { id: "cd3", question: "In a DAG task scheduler, when does a dependent task become ready?", options: ["When it is created", "When its remaining prerequisite count reaches zero", "When any prerequisite finishes", "When the queue is empty"], answer: 1, explanation: "Each prerequisite completion decrements the count; zero means all dependencies are satisfied." },
+    ],
+  },
+  {
+    id: "concurrent-data",
+    index: "18",
+    title: "Concurrent Data Structures",
+    short: "Concurrent DS",
+    description: "Concurrent hash maps, blocking queues, Bloom filters, lock-free queues, priority queues, and tries.",
+    lessons: lessons.filter((l) => l.moduleId === "concurrent-data"),
+    quiz: [
+      { id: "cs1", question: "What is the main benefit of sharded locks in a concurrent hash map?", options: ["They eliminate all races without synchronization", "Operations on different shards proceed concurrently", "They remove the need for hashing", "They guarantee insertion order"], answer: 1, explanation: "Each shard has its own lock, so independent keys do not serialize on one global lock." },
+      { id: "cs2", question: "A Bloom filter can produce:", options: ["False negatives but no false positives", "False positives but no false negatives", "Both false positives and false negatives", "Neither"], answer: 1, explanation: "Bits only turn on, so a present key always matches; collisions can make an absent key appear present." },
+      { id: "cs3", question: "What is the core challenge of a custom lock-free queue?", options: ["Choosing colors", "Safe memory reclamation, ABA, and helping in-progress operations", "Avoiding all CAS operations", "Writing recursive lambdas"], answer: 1, explanation: "CAS-based queues must handle races between head/tail updates, stale reads, and node reclamation." },
+    ],
+  },
+  {
+    id: "threaded-algorithms",
+    index: "19",
+    title: "Multi-threaded Algorithms",
+    short: "Threaded Algorithms",
+    description: "Parallel merge sort, word frequency counting, and concurrent graph traversal.",
+    lessons: lessons.filter((l) => l.moduleId === "threaded-algorithms"),
+    quiz: [
+      { id: "ta1", question: "Why stop forking merge sort below a threshold?", options: ["Merge sort is not recursive", "Small tasks cost more overhead than they save", "Threads cannot merge arrays", "Arrays cannot be split"], answer: 1, explanation: "Task creation and synchronization overhead dominate tiny subarrays, so sequential base cases are faster." },
+      { id: "ta2", question: "What is a good parallel word-count strategy?", options: ["Every thread locks one shared map for every word", "Count in local maps, then merge results", "Use one thread only", "Sort words before counting in serial"], answer: 1, explanation: "Local counting reduces contention; merging partial maps is cheaper than one hot shared map." },
+      { id: "ta3", question: "Parallel BFS synchronizes between:", options: ["Every individual edge", "Each frontier level", "Only at program exit", "Every page read"], answer: 1, explanation: "BFS processes one level concurrently, then collects and deduplicates the next frontier before the next level." },
     ],
   },
 ];

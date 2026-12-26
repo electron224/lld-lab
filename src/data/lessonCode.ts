@@ -1,4 +1,9 @@
 import type { LanguageId } from "../types";
+import { concurrencyPart1 } from "./concurrencyPart1";
+import { concurrencyPart2 } from "./concurrencyPart2";
+import { concurrencyPatterns } from "./concurrencyPatterns";
+import { concurrencySyncProblems } from "./concurrencySyncProblems";
+import { concurrencyPart5 } from "./concurrencyPart5";
 
 export interface LessonCodeVariants {
   java: string[];
@@ -7,6 +12,11 @@ export interface LessonCodeVariants {
 }
 
 export const lessonCodeVariants: Record<string, LessonCodeVariants> = {
+  ...concurrencyPart1.code,
+  ...concurrencyPart2.code,
+  ...concurrencyPatterns.code,
+  ...concurrencySyncProblems.code,
+  ...concurrencyPart5.code,
   "design-process": {
     java: [
       `class ParkingLot {
