@@ -3154,6 +3154,44 @@ button {
   color: var(--blue);
 }
 
+.examples-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.example-language-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.example-language-tab {
+  padding: 5px 9px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.example-language-tab:hover {
+  color: var(--ink);
+}
+
+.example-language-tab.is-active {
+  background: var(--blue);
+  color: #fff;
+}
+
 .example-list {
   display: flex;
   flex-direction: column;

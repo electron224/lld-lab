@@ -227,8 +227,32 @@ export function ProblemView({ problemId }: { problemId: string }) {
 
           {examples && examples.length > 0 && (
             <section className="sheet-card">
-              <span className="mini-label">Walkthrough · {languageLabel}</span>
-              <h2>Examples</h2>
+              <div className="examples-head">
+                <div>
+                  <span className="mini-label">Walkthrough</span>
+                  <h2>Examples</h2>
+                </div>
+                <div
+                  className="example-language-tabs"
+                  role="tablist"
+                  aria-label="Examples language"
+                >
+                  {LANGUAGE_OPTIONS.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={language === option.id}
+                      className={
+                        "example-language-tab" + (language === option.id ? " is-active" : "")
+                      }
+                      onClick={() => handleLanguageChange(option.id)}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="example-list">
                 {examples.map((example) => (
                   <div className="example-row" key={example.input}>
