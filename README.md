@@ -1,5 +1,7 @@
 # LLD Lab
 
+[![CI](https://github.com/electron224/lld-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/electron224/lld-lab/actions/workflows/ci.yml)
+
 An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, concurrency, and interview problem solving in the browser. It includes 90 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, and C#, and 19 module quizzes.
 
 **Live demo:** [lld-lab-three.vercel.app](https://lld-lab-three.vercel.app)
