@@ -33,6 +33,8 @@ import behavioralPatterns from "../content/patterns-behavioral-patterns.md?raw";
 import machineCoding from "../content/playbook-machine-coding.md?raw";
 import concurrency from "../content/playbook-concurrency-clean-code.md?raw";
 
+import introConcurrency from "../content/concurrency-introduction.md?raw";
+
 function lesson(
   id: string,
   moduleId: string,
@@ -173,6 +175,11 @@ export const lessons: Lesson[] = [
     "Name shared state and the invariant it protects.",
     "Guard clauses and intention-revealing names keep code readable.",
   ]),
+  lesson("introduction-to-concurrency", "concurrency", "Introduction to concurrency", "Why systems overlap tasks, what can go wrong, and where concurrency appears.", 7, "Intermediate", "High", introConcurrency, [
+    "Concurrency manages overlapping tasks; parallelism runs tasks simultaneously.",
+    "Nondeterminism turns check-then-act and read-modify-write into race conditions.",
+    "Name shared state and its invariant, then guard the smallest critical section.",
+  ]),
 ];
 
 export const modules: Module[] = [
@@ -292,6 +299,20 @@ export const modules: Module[] = [
       { id: "b3", question: "Two threads acquire locks A then B, and B then A. The risk is:", options: ["Lost update only", "Deadlock", "Starvation only", "No issue"], answer: 1, explanation: "Circular wait produces deadlock. Acquire locks in a consistent global order." },
       { id: "b4", question: "Which method name best reveals intent?", options: ["handle()", "process()", "findAvailableSpot(vehicleType)", "doStuff()"], answer: 2, explanation: "Intention-revealing names tell the reader what the method guarantees." },
       { id: "b5", question: "Which is a good way to address concurrency in an LLD answer?", options: ["Ignore it unless asked", "Name shared state and invariant, then protect check-then-act atomically", "Lock every getter globally", "Use a distributed lock for a single-process app"], answer: 1, explanation: "Identify shared mutable state and protect the smallest correct critical section; mention scaling trade-offs." },
+    ],
+  },
+  {
+    id: "concurrency",
+    index: "09",
+    title: "Concurrency Essentials",
+    short: "Concurrency",
+    description: "Concurrency versus parallelism, common hazards, and where concurrent execution appears.",
+    lessons: lessons.filter((l) => l.moduleId === "concurrency"),
+    quiz: [
+      { id: "c1", question: "What distinguishes concurrency from parallelism?", options: ["Concurrency uses multiple machines; parallelism uses one machine", "Concurrency manages overlapping tasks; parallelism runs tasks at the same instant", "Concurrency applies only to I/O; parallelism applies only to CPU work", "They are identical terms"], answer: 1, explanation: "Concurrency is about interleaving progress on multiple tasks. Parallelism is about simultaneous execution on multiple cores." },
+      { id: "c2", question: "Two tasks read the same counter value, both add 1, and both write back. What is the result?", options: ["A deadlock", "A lost update caused by a race condition", "A guaranteed increment by 2", "A livelock"], answer: 1, explanation: "The second write overwrites the first, so the final value can be 1 instead of 2." },
+      { id: "c3", question: "A deadlock occurs when:", options: ["Tasks run in a random order but finish", "Tasks wait for each other while holding resources, so none can proceed", "A task starves because other tasks keep winning", "The scheduler uses a single CPU core"], answer: 1, explanation: "Circular waiting on locks or resources stops all involved tasks from making progress." },
+      { id: "c4", question: "Why can concurrency improve throughput for an I/O-bound server?", options: ["It removes all contention", "It overlaps waiting periods with work on other requests", "It makes every request use less memory", "It guarantees parallel execution on one core"], answer: 1, explanation: "While one request waits for a database or network, the server can make progress on another request." },
     ],
   },
 ];

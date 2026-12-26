@@ -1720,6 +1720,70 @@ class EmailService
     ],
   },
 
+  "introduction-to-concurrency": {
+    java: [
+      `class Counter {
+  private int value = 0;
+
+  void increment() {
+    int current = value;      // both threads can read 0
+    // Another thread may run here
+    value = current + 1;      // second write overwrites the first
+  }
+}`,
+      `class Counter {
+  private int value = 0;
+
+  synchronized void increment() {
+    int current = value;
+    value = current + 1;
+  }
+
+  synchronized int getValue() {
+    return value;
+  }
+}`,
+    ],
+    csharp: [
+      `class Counter
+{
+    private int value = 0;
+
+    public void Increment()
+    {
+        int current = value;      // both threads can read 0
+        // Another thread may run here
+        value = current + 1;      // second write overwrites the first
+    }
+}`,
+      `class Counter
+{
+    private readonly object gate = new object();
+    private int value = 0;
+
+    public void Increment()
+    {
+        lock (gate)
+        {
+            int current = value;
+            value = current + 1;
+        }
+    }
+
+    public int Value
+    {
+        get
+        {
+            lock (gate)
+            {
+                return value;
+            }
+        }
+    }
+}`,
+    ],
+  },
+
   "concurrency-clean-code": {
     java: [],
     csharp: [],
