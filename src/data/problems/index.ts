@@ -37,6 +37,7 @@ function withLanguages(problem: ProblemSource): Problem {
         starterCode: problem.starterCode,
         testCode: problem.testCode,
         solutionCode: problem.solutionCode,
+        examples: problem.examples,
       },
       java: translated.java,
       csharp: translated.csharp,

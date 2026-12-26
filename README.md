@@ -24,7 +24,7 @@ All progress is stored locally in the browser. There is no account, backend, or 
 ## Features
 
 - **25 focused lessons** across 8 modules, from OOP fundamentals to machine coding and concurrency.
-- **12 runnable labs in 3 languages**: 6 full LLD problems and 6 pattern drills, each with JavaScript, Java, and C# starter code, automated checks, and a reference solution.
+- **12 runnable labs in 3 languages**: 6 full LLD problems and 6 pattern drills, each with JavaScript, Java, and C# starter code, language-specific examples, automated checks, and a reference solution.
 - **In-browser JavaScript execution**: JavaScript runs in a Web Worker with a timeout, so an infinite loop does not freeze the page.
 - **Runnable Java and C#**: Java and C# submissions compile and run through the public Wandbox service, with per-language code saved in the browser.
 - **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, and trade-offs.

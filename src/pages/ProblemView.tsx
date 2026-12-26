@@ -112,6 +112,7 @@ export function ProblemView({ problemId }: { problemId: string }) {
 
   const languageLabel =
     LANGUAGE_OPTIONS.find((option) => option.id === language)?.label ?? "JavaScript";
+  const examples = variant.examples ?? problem.examples;
 
   const handleLanguageChange = (next: LanguageId) => {
     if (next === language) return;
@@ -224,12 +225,12 @@ export function ProblemView({ problemId }: { problemId: string }) {
             </ol>
           </section>
 
-          {problem.examples && problem.examples.length > 0 && (
+          {examples && examples.length > 0 && (
             <section className="sheet-card">
-              <span className="mini-label">Walkthrough</span>
+              <span className="mini-label">Walkthrough · {languageLabel}</span>
               <h2>Examples</h2>
               <div className="example-list">
-                {problem.examples.map((example) => (
+                {examples.map((example) => (
                   <div className="example-row" key={example.input}>
                     <div>
                       <span className="example-label">Given</span>

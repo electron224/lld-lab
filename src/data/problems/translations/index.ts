@@ -5,6 +5,7 @@ import { javaDrills } from "./java-drills";
 import { csharpLldA } from "./csharp-lld-a";
 import { csharpLldB } from "./csharp-lld-b";
 import { csharpDrills } from "./csharp-drills";
+import { javaExamples, csharpExamples } from "./examples";
 
 export const javaVariants: Record<string, CodeVariant> = {
   ...javaLldA,
@@ -26,7 +27,13 @@ for (const id of Object.keys(javaVariants)) {
   if (!csharp) {
     throw new Error("Missing C# variant for problem: " + id);
   }
-  languageVariants[id] = { java, csharp };
+  if (!javaExamples[id] || !csharpExamples[id]) {
+    throw new Error("Missing Java/C# examples for problem: " + id);
+  }
+  languageVariants[id] = {
+    java: { ...java, examples: javaExamples[id] },
+    csharp: { ...csharp, examples: csharpExamples[id] },
+  };
 }
 
 for (const id of Object.keys(csharpVariants)) {
