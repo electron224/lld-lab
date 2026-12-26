@@ -1,10 +1,10 @@
 # LLD Lab
 
-An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, and interview problem solving in the browser. It includes 26 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, and C#, and 9 module quizzes.
+An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, concurrency, and interview problem solving in the browser. It includes 90 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, and C#, and 19 module quizzes.
 
 **Live demo:** [lld-lab-three.vercel.app](https://lld-lab-three.vercel.app)
 
-The curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook. The concurrency module begins with the opening topic of the [AlgoMaster.io Concurrency Interview track](https://algomaster.io/learn/concurrency-interview/introduction-to-concurrency).
+The LLD curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook. The concurrency track follows the topic structure of the [AlgoMaster.io Concurrency Interview roadmap](https://algomaster.io/learn/concurrency-interview/course-roadmap), with JavaScript, Java, and C# examples.
 
 ![LLD Lab dashboard](docs/dashboard.png)
 
@@ -19,17 +19,17 @@ Reading about design patterns is not the same as applying them. LLD Lab turns th
 
 All progress is stored locally in the browser. There is no account, backend, or data collection.
 
-> **Note:** This is an independent learning project and is not affiliated with AlgoMaster.io. The course structure and topic order are based on the AlgoMaster.io Low-Level Design course. Lesson explanations, diagrams, coding labs, and quiz questions are original.
+> **Note:** This is an independent learning project and is not affiliated with AlgoMaster.io. The course structure and topic order are based on the AlgoMaster.io Low-Level Design and Concurrency Interview courses. Lesson explanations, diagrams, coding labs, and quiz questions are original.
 
 ## Features
 
-- **26 focused lessons** across 9 modules, from OOP fundamentals to machine coding and concurrency.
+- **90 focused lessons** across 19 modules, from OOP fundamentals and design patterns to the full concurrency interview track.
 - **12 runnable labs in 3 languages**: 6 full LLD problems and 6 pattern drills, each with JavaScript, Java, and C# starter code, language-specific examples, automated checks, and a reference solution.
-- **Language-switchable lesson examples**: code snippets in lessons render in idiomatic JavaScript, Java, or C# using the shared language selector.
+- **Language-switchable lesson and pattern examples**: code snippets in lessons and all 22 Pattern Lab cards render in idiomatic JavaScript, Java, or C# using the shared language selector.
 - **In-browser JavaScript execution**: JavaScript runs in a Web Worker with a timeout, so an infinite loop does not freeze the page.
 - **Runnable Java and C#**: Java and C# submissions compile and run through the public Wandbox service, with per-language code saved in the browser.
-- **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, and trade-offs.
-- **9 module quizzes** with 42 questions and explanations for every answer.
+- **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, trade-offs, and three-language sketches.
+- **19 module quizzes** with 72 questions and explanations for every answer.
 - **Progress tracking**: completed lessons, solved labs, quiz scores, last position, and separate code per language persist in `localStorage`.
 - **Responsive workbook UI**: blueprint-style diagrams, a desktop sidebar, a mobile navigation drawer, and a CodeMirror editor with JavaScript, Java, and C# syntax highlighting.
 - **Hash-based routing**: static hosting works without server rewrite rules.
@@ -56,7 +56,17 @@ The pattern reference library:
 | 06 UML Essentials | 2 | Class, sequence, and state diagrams |
 | 07 Design Patterns | 4 | Creational, structural, behavioral, and pattern selection |
 | 08 Interview Playbook | 2 | Machine coding, concurrency, clean code, communication |
-| 09 Concurrency Essentials | 1 | Concurrency versus parallelism, hazards, real systems |
+| 09 Concurrency 101 | 6 | Concurrency versus parallelism, processes, threads, races, models |
+| 10 Concurrency Across Languages | 6 | Threads, memory visibility, locks, async, channels, lightweight tasks |
+| 11 Synchronization Primitives | 5 | Mutex, semaphore, condition variable, read-write lock, barrier/latch |
+| 12 Concurrency Challenges | 7 | Deadlock, livelock, starvation, lost signal, spurious wakeup, leakage, priority inversion |
+| 13 Locking Strategies | 5 | Granularity, reentrancy, timed locks, optimistic/pessimistic, two-phase locking |
+| 14 Lock-Free Programming | 2 | Compare-and-swap and atomic operations |
+| 15 Concurrency Patterns | 7 | Signaling, pools, producer-consumer, reader-writer, futures, fork-join, double-checked locking |
+| 16 Synchronization Problems | 11 | FooBar, Zero/Even/Odd, FizzBuzz, H2O, readers-writers, bathroom, buffer, barber, philosophers, smokers, Santa |
+| 17 Concurrency Design Problems | 7 | TTL cache, rate limiter, deferred executor, ticket booking, crawler, pub-sub, DAG scheduler |
+| 18 Concurrent Data Structures | 6 | Concurrent map, blocking queue, Bloom filter, lock-free queue, priority queue, trie |
+| 19 Multi-threaded Algorithms | 3 | Parallel merge sort, word frequency, concurrent BFS/DFS |
 
 ### Labs
 
@@ -66,7 +76,7 @@ The pattern reference library:
 
 ### Pattern library
 
-22 cards across 5 creational, 7 structural, and 10 behavioral patterns. Each card explains the design pain first, then the pattern, code shape, when to use it, and its trade-offs.
+22 cards across 5 creational, 7 structural, and 10 behavioral patterns. Each card explains the design pain first, then the pattern, three-language code sketch, when to use it, and its trade-offs.
 
 ## Tech stack
 
@@ -123,8 +133,10 @@ src/
   components/             Sidebar, topbar, CodeMirror editor, blueprint diagram
   content/                Markdown lesson content
   data/
-    lessons.ts            26 lessons, 9 modules, and quiz questions
+    lessons.ts            90 lessons, 19 modules, and quiz questions
     patterns.ts           22 pattern cards
+    patternCode.ts        Java and C# pattern card sketches
+    concurrency*.ts       concurrency lessons and three-language code variants
     problems/             12 labs with JavaScript, Java, and C# variants
   lib/
     progress.tsx          localStorage-backed progress context

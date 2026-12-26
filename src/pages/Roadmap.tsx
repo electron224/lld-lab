@@ -16,8 +16,9 @@ export function Roadmap() {
           <span className="mini-label">Full curriculum</span>
           <h1>The LLD roadmap</h1>
           <p>
-            Eight modules that build on each other: concepts first, then patterns, then real design
-            problems. Complete lessons to track your path; quizzes and labs live beside each module.
+            {modules.length} modules that build on each other: concepts first, then patterns and
+            concurrency, then real design problems. Complete lessons to track your path; quizzes and
+            labs live beside each module.
           </p>
         </div>
         <div className="roadmap-summary">

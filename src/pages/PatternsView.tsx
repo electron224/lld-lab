@@ -2,13 +2,26 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import { patterns } from "../data/patterns";
 import { getPattern } from "../data/patterns";
+import { patternCodeVariants } from "../data/patternCode";
+import { LANGUAGE_OPTIONS } from "../lib/languages";
+import { useProgress } from "../lib/progress";
 import { navigate, Link } from "../lib/router";
+import type { LanguageId } from "../types";
 
 type Category = "All" | "Creational" | "Structural" | "Behavioral";
 
 export function PatternsView({ patternId }: { patternId?: string }) {
   const [category, setCategory] = useState<Category>("All");
+  const { progress, setLastLanguage } = useProgress();
+  const language: LanguageId = progress.lastLanguage ?? "javascript";
   const selected = patternId ? getPattern(patternId) : undefined;
+  const codeVariants = selected ? patternCodeVariants[selected.id] : undefined;
+  const selectedCode =
+    !selected
+      ? ""
+      : language === "javascript" || !codeVariants
+        ? selected.code
+        : codeVariants[language];
 
   const filtered = useMemo(
     () => (category === "All" ? patterns : patterns.filter((p) => p.category === category)),
@@ -158,8 +171,32 @@ export function PatternsView({ patternId }: { patternId?: string }) {
               </section>
 
               <section>
-                <h3>Sketch</h3>
-                <pre className="pattern-code"><code>{selected.code}</code></pre>
+                <div className="pattern-code-head">
+                  <h3>Sketch</h3>
+                  {codeVariants && (
+                    <div
+                      className="example-language-tabs"
+                      role="tablist"
+                      aria-label="Pattern code language"
+                    >
+                      {LANGUAGE_OPTIONS.map((option) => (
+                        <button
+                          key={option.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={language === option.id}
+                          className={
+                            "example-language-tab" + (language === option.id ? " is-active" : "")
+                          }
+                          onClick={() => setLastLanguage(option.id)}
+                        >
+                          {option.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <pre className="pattern-code"><code>{selectedCode}</code></pre>
               </section>
 
               <section>

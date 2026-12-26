@@ -4025,6 +4025,19 @@ button {
   font-weight: 700;
 }
 
+.pattern-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.pattern-code-head h3 {
+  margin: 0;
+}
+
 .pattern-code {
   margin: 0;
   padding: 16px 18px;
