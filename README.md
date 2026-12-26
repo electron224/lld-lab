@@ -1,10 +1,10 @@
 # LLD Lab
 
-An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, and interview problem solving in the browser. It includes 25 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, and C#, and 8 module quizzes.
+An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, and interview problem solving in the browser. It includes 26 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, and C#, and 9 module quizzes.
 
 **Live demo:** [lld-lab-three.vercel.app](https://lld-lab-three.vercel.app)
 
-The curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook.
+The curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook. The concurrency module begins with the opening topic of the [AlgoMaster.io Concurrency Interview track](https://algomaster.io/learn/concurrency-interview/introduction-to-concurrency).
 
 ![LLD Lab dashboard](docs/dashboard.png)
 
@@ -23,13 +23,13 @@ All progress is stored locally in the browser. There is no account, backend, or 
 
 ## Features
 
-- **25 focused lessons** across 8 modules, from OOP fundamentals to machine coding and concurrency.
+- **26 focused lessons** across 9 modules, from OOP fundamentals to machine coding and concurrency.
 - **12 runnable labs in 3 languages**: 6 full LLD problems and 6 pattern drills, each with JavaScript, Java, and C# starter code, language-specific examples, automated checks, and a reference solution.
 - **Language-switchable lesson examples**: code snippets in lessons render in idiomatic JavaScript, Java, or C# using the shared language selector.
 - **In-browser JavaScript execution**: JavaScript runs in a Web Worker with a timeout, so an infinite loop does not freeze the page.
 - **Runnable Java and C#**: Java and C# submissions compile and run through the public Wandbox service, with per-language code saved in the browser.
 - **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, and trade-offs.
-- **8 module quizzes** with 38 questions and explanations for every answer.
+- **9 module quizzes** with 42 questions and explanations for every answer.
 - **Progress tracking**: completed lessons, solved labs, quiz scores, last position, and separate code per language persist in `localStorage`.
 - **Responsive workbook UI**: blueprint-style diagrams, a desktop sidebar, a mobile navigation drawer, and a CodeMirror editor with JavaScript, Java, and C# syntax highlighting.
 - **Hash-based routing**: static hosting works without server rewrite rules.
@@ -56,6 +56,7 @@ The pattern reference library:
 | 06 UML Essentials | 2 | Class, sequence, and state diagrams |
 | 07 Design Patterns | 4 | Creational, structural, behavioral, and pattern selection |
 | 08 Interview Playbook | 2 | Machine coding, concurrency, clean code, communication |
+| 09 Concurrency Essentials | 1 | Concurrency versus parallelism, hazards, real systems |
 
 ### Labs
 
@@ -122,7 +123,7 @@ src/
   components/             Sidebar, topbar, CodeMirror editor, blueprint diagram
   content/                Markdown lesson content
   data/
-    lessons.ts            25 lessons, 8 modules, and quiz questions
+    lessons.ts            26 lessons, 9 modules, and quiz questions
     patterns.ts           22 pattern cards
     problems/             12 labs with JavaScript, Java, and C# variants
   lib/
