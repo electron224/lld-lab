@@ -1,9 +1,12 @@
+import { pythonPatternCode } from "./pythonPatternCode";
+
 export interface PatternCodeVariants {
   java: string;
   csharp: string;
+  python: string;
 }
 
-export const patternCodeVariants: Record<string, PatternCodeVariants> = {
+const basePatternCodeVariants: Record<string, { java: string; csharp: string }> = {
   singleton: {
     java: `class Logger {
   private static Logger instance;
@@ -975,3 +978,19 @@ class AreaVisitor : IVisitor
 }`,
   },
 };
+
+export const patternCodeVariants: Record<string, PatternCodeVariants> = {};
+
+for (const [id, variants] of Object.entries(basePatternCodeVariants)) {
+  const python = pythonPatternCode[id];
+  if (!python) {
+    throw new Error("Missing Python code for pattern: " + id);
+  }
+  patternCodeVariants[id] = { ...variants, python };
+}
+
+for (const id of Object.keys(pythonPatternCode)) {
+  if (!basePatternCodeVariants[id]) {
+    throw new Error("Python code has no matching pattern: " + id);
+  }
+}

@@ -28,7 +28,7 @@ class NotificationService {
 }
 ~~~
 
-`NotificationService` depends on the method `send(recipient, message)`, not on email details. In languages with structural typing, such as JavaScript, any object with a compatible `send` method satisfies the contract. In languages with nominal interfaces, such as Java and C#, declare the contract explicitly:
+`NotificationService` depends on the method `send(recipient, message)`, not on email details. In languages with structural typing, such as JavaScript and Python, any object with a compatible `send` method satisfies the contract; Python can also declare an explicit `typing.Protocol`. In languages with nominal interfaces, such as Java and C#, declare the contract explicitly:
 
 ~~~java
 interface NotificationChannel {

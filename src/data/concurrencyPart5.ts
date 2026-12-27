@@ -244,7 +244,7 @@ function readyTasks(tasks) {
       "High",
       `A concurrent hash map splits keys into buckets, each protected independently, so operations on different buckets proceed in parallel. Reads still need a consistent view of the bucket or the node being updated.
 
-Java provides ConcurrentHashMap, C# provides ConcurrentDictionary. A simple custom design uses sharded locks or copy-on-write per bucket. Resizing must be coordinated so writers do not lose entries during rehash.
+Java provides ConcurrentHashMap, C# provides ConcurrentDictionary, and Python provides threading.Lock around a dict or sharded dictionaries. A simple custom design uses sharded locks or copy-on-write per bucket. Resizing must be coordinated so writers do not lose entries during rehash.
 
 ~~~js
 class ShardedMap {
@@ -273,7 +273,7 @@ class ShardedMap {
       "High",
       `A blocking queue stores items in a ring buffer with head, tail, and count. Put waits when count equals capacity; take waits when count is zero. Both operations update indices and count atomically.
 
-Use one lock with two conditions, or separate locks for head and tail plus a semaphore for capacity. Java has BlockingQueue and C# has Channel. Shutdown must wake waiting producers and consumers.
+Use one lock with two conditions, or separate locks for head and tail plus a semaphore for capacity. Java has BlockingQueue, C# has Channel, and Python has queue.Queue and asyncio.Queue. Shutdown must wake waiting producers and consumers.
 
 ~~~js
 class BlockingQueue {
@@ -340,7 +340,7 @@ function has(key) {
       "Medium",
       `A lock-free queue uses atomic tail exchange for enqueue and atomic head advance for dequeue. A Michael-Scott queue adds a dummy node and watches for an intermediate state so multiple threads can help complete an in-progress operation.
 
-CAS retries instead of blocking. The design avoids locks but is subtle: memory reclamation, ABA, and helping require careful proofs. In production Java and C# use ConcurrentLinkedQueue or ConcurrentQueue rather than a hand-rolled queue.
+CAS retries instead of blocking. The design avoids locks but is subtle: memory reclamation, ABA, and helping require careful proofs. In production Java and C# use ConcurrentLinkedQueue or ConcurrentQueue rather than a hand-rolled queue. Python’s queue module uses locks, while multiprocessing.Queue handles cross-process sharing.
 
 ~~~js
 const shared = new Int32Array(new SharedArrayBuffer(8));
@@ -367,7 +367,7 @@ function enqueue(value) {
       "Medium",
       `A priority queue stores elements in a heap and returns the smallest or highest-priority element first. Concurrent inserts and removals change the heap, so a lock around sift-up and sift-down is the straightforward design.
 
-Java provides PriorityBlockingQueue. C# PriorityQueue needs external synchronization. Striped locks or a concurrent skip list improve concurrency at higher complexity. Explain whether equal priorities have FIFO order.
+Java provides PriorityBlockingQueue. C# PriorityQueue needs external synchronization. Python provides queue.PriorityQueue and heapq with an external lock. Striped locks or a concurrent skip list improve concurrency at higher complexity. Explain whether equal priorities have FIFO order.
 
 ~~~js
 class MinHeap {

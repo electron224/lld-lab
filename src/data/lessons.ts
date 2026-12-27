@@ -331,7 +331,7 @@ export const modules: Module[] = [
     index: "10",
     title: "Concurrency Across Languages",
     short: "Language Concurrency",
-    description: "Threads, tasks, memory visibility, locks, async composition, channels, and lightweight tasks in JavaScript, Java, and C#.",
+    description: "Threads, tasks, memory visibility, locks, async composition, channels, and lightweight tasks in JavaScript, Java, C#, and Python.",
     lessons: lessons.filter((l) => l.moduleId === "concurrency-lang"),
     quiz: [
       { id: "cl1", question: "Which JavaScript mechanism provides true shared-memory atomics across workers?", options: ["Promises", "SharedArrayBuffer with Atomics", "async/await", "setTimeout"], answer: 1, explanation: "Workers are isolated. SharedArrayBuffer plus Atomics is the shared-memory path." },

@@ -1,6 +1,6 @@
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 export type Priority = "High" | "Medium" | "Low";
-export type LanguageId = "javascript" | "java" | "csharp";
+export type LanguageId = "javascript" | "java" | "csharp" | "python";
 
 export interface Example {
   input: string;

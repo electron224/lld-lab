@@ -27,7 +27,7 @@ const sources: ProblemSource[] = [
 function withLanguages(problem: ProblemSource): Problem {
   const translated = languageVariants[problem.id];
   if (!translated) {
-    throw new Error("Missing Java/C# variants for problem: " + problem.id);
+    throw new Error("Missing language variants for problem: " + problem.id);
   }
   return {
     ...problem,
@@ -41,6 +41,7 @@ function withLanguages(problem: ProblemSource): Problem {
       },
       java: translated.java,
       csharp: translated.csharp,
+      python: translated.python,
     },
   };
 }

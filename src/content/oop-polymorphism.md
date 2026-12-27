@@ -48,9 +48,9 @@ Replace the conditional with polymorphic objects or a map of strategies. The con
 
 ## Parametric and ad-hoc polymorphism
 
-- **Parametric:** one method works for any payload; generics (`<T>` in Java, C#, and TypeScript) or built-in collection operations.
+- **Parametric:** one method works for any payload; generics (`<T>` in Java, C#, and TypeScript, or `typing.Generic` in Python) or built-in collection operations.
 - **Ad-hoc:** operator overloading or method overloads; support varies by language.
-- **Dynamic dispatch:** the runtime selects the method implementation by object type, which is what ordinary calls use in JavaScript, Java, and C#.
+- **Dynamic dispatch:** the runtime selects the method implementation by object type, which is what ordinary calls use in JavaScript, Java, C#, and Python.
 
 ## Practical LLD use
 

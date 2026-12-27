@@ -206,7 +206,7 @@ async function sumRange(values) {
       "Medium",
       `Double-checked locking avoids taking a lock on every read of a lazily initialized singleton. The fast path checks whether the value exists; if not, it acquires a lock and checks again before constructing it.
 
-The shared reference must be safely published; Java needs volatile and C# needs a suitable memory barrier or Lazy<T>. In JavaScript single-threaded code, a cached promise avoids duplicate initialization during async races.
+The shared reference must be safely published; Java needs volatile and C# needs a suitable memory barrier or Lazy<T>. Python needs a lock or module-level initialization for lazy shared state. In JavaScript single-threaded code, a cached promise avoids duplicate initialization during async races.
 
 ~~~js
 let configPromise;
