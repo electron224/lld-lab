@@ -3,6 +3,7 @@ import { basicSetup } from "codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { java } from "@codemirror/lang-java";
 import { csharp } from "@replit/codemirror-lang-csharp";
+import { python } from "@codemirror/lang-python";
 import { Compartment } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { indentWithTab } from "@codemirror/commands";
@@ -15,6 +16,7 @@ import type { LanguageId } from "../types";
 function languageExtension(language: LanguageId): LanguageSupport {
   if (language === "java") return java();
   if (language === "csharp") return csharp();
+  if (language === "python") return python();
   return javascript();
 }
 

@@ -1,4 +1,5 @@
 import type { LanguageId } from "../types";
+import { pythonLessonCode, pythonJavaLessonCode } from "./pythonLessonCode";
 import { concurrencyPart1 } from "./concurrencyPart1";
 import { concurrencyPart2 } from "./concurrencyPart2";
 import { concurrencyPatterns } from "./concurrencyPatterns";
@@ -8,10 +9,12 @@ import { concurrencyPart5 } from "./concurrencyPart5";
 export interface LessonCodeVariants {
   java: string[];
   csharp: string[];
+  python: string[];
   javaToCsharp?: string[];
+  javaToPython?: string[];
 }
 
-export const lessonCodeVariants: Record<string, LessonCodeVariants> = {
+const rawLessonCodeVariants: Record<string, Omit<LessonCodeVariants, "python">> = {
   ...concurrencyPart1.code,
   ...concurrencyPart2.code,
   ...concurrencyPatterns.code,
@@ -1818,6 +1821,35 @@ class EmailService
   },
 };
 
+export const lessonCodeVariants: Record<string, LessonCodeVariants> = {};
+
+for (const [id, variants] of Object.entries(rawLessonCodeVariants)) {
+  const python = pythonLessonCode[id];
+  if (!python) {
+    throw new Error("Missing Python lesson code for: " + id);
+  }
+  if (python.length !== variants.java.length) {
+    throw new Error("Python lesson code count mismatch for: " + id);
+  }
+  const javaToPython = pythonJavaLessonCode[id];
+  if (variants.javaToCsharp && javaToPython?.length !== variants.javaToCsharp.length) {
+    throw new Error("Python Java-block code count mismatch for: " + id);
+  }
+  lessonCodeVariants[id] = { ...variants, python, javaToPython };
+}
+
+for (const id of Object.keys(pythonLessonCode)) {
+  if (!rawLessonCodeVariants[id]) {
+    throw new Error("Python lesson code has no matching lesson: " + id);
+  }
+}
+
+for (const id of Object.keys(pythonJavaLessonCode)) {
+  if (!rawLessonCodeVariants[id]?.javaToCsharp) {
+    throw new Error("Python Java-block code has no matching lesson: " + id);
+  }
+}
+
 export function localizeLessonContent(
   content: string,
   language: LanguageId,
@@ -1830,15 +1862,27 @@ export function localizeLessonContent(
 
   return content.replace(/^~~~(js|java)\n([\s\S]*?)^~~~$/gm, (match: string, lang: string) => {
     if (lang === "js") {
-      const translated = variants[language][jsIndex++];
+      const translated =
+        language === "python"
+          ? variants.python[jsIndex]
+          : language === "csharp"
+            ? variants.csharp[jsIndex]
+            : variants.java[jsIndex];
+      jsIndex++;
       if (!translated) return match;
-      const fence = language === "csharp" ? "csharp" : "java";
+      const fence = language === "python" ? "python" : language === "csharp" ? "csharp" : "java";
       return "~~~" + fence + "\n" + translated + "\n~~~";
     }
 
-    const translated = language === "csharp" ? variants.javaToCsharp?.[javaIndex] : undefined;
+    const translated =
+      language === "csharp"
+        ? variants.javaToCsharp?.[javaIndex]
+        : language === "python"
+          ? variants.javaToPython?.[javaIndex]
+          : undefined;
     javaIndex++;
     if (!translated) return match;
-    return "~~~csharp\n" + translated + "\n~~~";
+    const fence = language === "python" ? "python" : "csharp";
+    return "~~~" + fence + "\n" + translated + "\n~~~";
   });
 }

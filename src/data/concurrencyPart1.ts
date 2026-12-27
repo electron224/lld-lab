@@ -127,11 +127,11 @@ console.log("sync");
       "creating-threads-and-tasks",
       "concurrency-lang",
       "Creating threads and tasks",
-      "Workers, threads, executors, and tasks in JavaScript, Java, and C#.",
+      "Workers, threads, executors, and tasks in JavaScript, Java, C#, and Python.",
       4,
       "Beginner",
       "High",
-      `Each language has its own unit of concurrency. JavaScript uses the event loop for tasks and Web Workers for parallel CPU work. Java maps tasks to Thread or ExecutorService. C# uses Thread for raw OS threads and Task or ThreadPool for higher-level work.
+      `Each language has its own unit of concurrency. JavaScript uses the event loop for tasks and Web Workers for parallel CPU work. Java maps tasks to Thread or ExecutorService. C# uses Thread for raw OS threads and Task or ThreadPool for higher-level work. Python uses threading.Thread for OS threads and concurrent.futures or multiprocessing for higher-level work.
 
 Prefer higher-level executors or task APIs over raw threads: they manage pooling, exceptions, and lifetimes. Keep task submission separate from task execution.
 
@@ -144,7 +144,7 @@ task.then((value) => console.log(value));
 ~~~`,
       [
         "JavaScript schedules tasks on the event loop and uses workers for CPU parallelism.",
-        "Java executors and C# tasks manage pools better than raw threads.",
+        "Java executors, C# tasks, and Python concurrent.futures manage pools better than raw threads.",
       ]
     ),
     makeLesson(
@@ -157,7 +157,7 @@ task.then((value) => console.log(value));
       "High",
       `The memory model defines when one thread's write becomes visible to another. Without synchronization, the compiler and CPU may reorder operations or keep values in registers, so a reader can see stale data.
 
-Java uses happens-before edges from synchronized, volatile, and concurrent collections. C# uses lock, volatile, Interlocked, and task synchronization. JavaScript isolates workers by default; true shared memory uses SharedArrayBuffer with Atomics.
+Java uses happens-before edges from synchronized, volatile, and concurrent collections. C# uses lock, volatile, Interlocked, and task synchronization. Python uses threading.Lock, queue.Queue, and the GIL, but the GIL does not make compound operations atomic. JavaScript isolates workers by default; true shared memory uses SharedArrayBuffer with Atomics.
 
 ~~~js
 // Shared memory across workers requires Atomics; ordinary JS objects are not shared.
@@ -179,7 +179,7 @@ const value = Atomics.load(view, 0);
       4,
       "Beginner",
       "High",
-      `Locks serialize access to a shared invariant. Java provides synchronized blocks, ReentrantLock, and java.util.concurrent utilities. C# provides lock, Monitor, and ReaderWriterLockSlim. JavaScript avoids shared mutable state across its event loop, but still needs atomic steps around await boundaries.
+      `Locks serialize access to a shared invariant. Java provides synchronized blocks, ReentrantLock, and java.util.concurrent utilities. C# provides lock, Monitor, and ReaderWriterLockSlim. Python provides threading.Lock and threading.RLock. JavaScript avoids shared mutable state across its event loop, but still needs atomic steps around await boundaries.
 
 Hold a lock only while touching the protected state. Long critical sections reduce concurrency, and nested locks risk deadlock.
 
@@ -202,11 +202,11 @@ class Counter {
       "executors-and-async",
       "concurrency-lang",
       "Executors and async programming",
-      "Promises, CompletableFuture, and Task-based composition.",
+      "Promises, CompletableFuture, Task-based, and asyncio composition.",
       5,
       "Intermediate",
       "High",
-      `Executors and async APIs separate task submission from completion. JavaScript uses Promise and async/await, Java uses CompletableFuture or virtual-thread executors, and C# uses Task with async/await.
+      `Executors and async APIs separate task submission from completion. JavaScript uses Promise and async/await, Java uses CompletableFuture or virtual-thread executors, C# uses Task with async/await, and Python uses concurrent.futures and asyncio.
 
 Composition helpers such as all, any, and then let callers express dependencies without blocking a thread. Always handle failures; a rejected promise, failed future, or faulted task must not disappear silently.
 
@@ -234,7 +234,7 @@ async function loadDashboard(id) {
       "Medium",
       `A channel or queue passes values from producers to consumers and decouples their speeds. Bounded queues are safer than unbounded ones because they apply backpressure instead of growing without limit.
 
-Java provides BlockingQueue, C# provides System.Threading.Channels, and JavaScript uses MessageChannel or an explicit async queue for worker communication. Define ownership: one side owns writes, the other owns reads.
+Java provides BlockingQueue, C# provides System.Threading.Channels, Python provides queue.Queue and asyncio.Queue, and JavaScript uses MessageChannel or an explicit async queue for worker communication. Define ownership: one side owns writes, the other owns reads.
 
 ~~~js
 const channel = new MessageChannel();
@@ -256,7 +256,7 @@ channel.port1.postMessage("job-1");
       "Medium",
       `Platform threads map one-to-one to OS threads and are expensive to create. Lightweight tasks let a runtime multiplex many blocked tasks over a small pool of carrier threads.
 
-Java virtual threads make blocking code scale. C# async/await and Task represent lightweight continuations rather than OS threads. JavaScript promises use the same idea on a single event loop. Blocking a carrier thread still hurts scalability.
+Java virtual threads make blocking code scale. C# async/await and Task represent lightweight continuations rather than OS threads. Python asyncio coroutines multiplex waiting work on one event loop, while OS threads still handle blocking calls. JavaScript promises use the same idea on a single event loop. Blocking a carrier thread still hurts scalability.
 
 ~~~js
 // Lightweight tasks can wait without holding an OS thread.
@@ -340,7 +340,7 @@ class Semaphore {
       "High",
       `A condition variable lets a thread release a lock while it waits for a predicate such as queue-not-empty. A signal wakes a waiter; the waiter must re-check the predicate after waking because conditions can change.
 
-Use a loop around wait, never a single if. Java uses Condition.await/signal with a ReentrantLock or Object.wait/notify. C# uses Monitor.Wait/Pulse. JavaScript models the same idea with promises that resolve when the state changes.
+Use a loop around wait, never a single if. Java uses Condition.await/signal with a ReentrantLock or Object.wait/notify. C# uses Monitor.Wait/Pulse. Python uses threading.Condition.wait/notify with a lock. JavaScript models the same idea with promises that resolve when the state changes.
 
 ~~~js
 class Signal {
@@ -392,7 +392,7 @@ const write = (next) => { state = Object.freeze(next); };
       "Medium",
       `A latch is a one-shot countdown: tasks wait until a set of events has happened. A barrier is reusable: a fixed group of tasks waits until every member arrives, then all proceed.
 
-Java provides CountDownLatch and CyclicBarrier. C# provides CountdownEvent and Barrier. JavaScript approximates a latch with Promise.all or a small promise counter when the work already runs as promises.
+Java provides CountDownLatch and CyclicBarrier. C# provides CountdownEvent and Barrier. Python provides threading.Event, threading.Barrier, and Thread.join. JavaScript approximates a latch with Promise.all or a small promise counter when the work already runs as promises.
 
 ~~~js
 const ready = Promise.all([Promise.resolve(), Promise.resolve(), Promise.resolve()]);

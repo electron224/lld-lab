@@ -45,7 +45,8 @@ function loadProgress(): ProgressState {
       lastLanguage:
         parsed.lastLanguage === "javascript" ||
         parsed.lastLanguage === "java" ||
-        parsed.lastLanguage === "csharp"
+        parsed.lastLanguage === "csharp" ||
+        parsed.lastLanguage === "python"
           ? parsed.lastLanguage
           : undefined,
     };

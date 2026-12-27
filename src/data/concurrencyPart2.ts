@@ -231,7 +231,7 @@ async function debit(account, amount) {
       4,
       "Intermediate",
       "Medium",
-      `A reentrant lock recognizes an owner that already holds it and increments a hold count instead of blocking. Java synchronized and ReentrantLock are reentrant. C# lock and Monitor are reentrant for the owning thread.
+      `A reentrant lock recognizes an owner that already holds it and increments a hold count instead of blocking. Java synchronized and ReentrantLock are reentrant. C# lock and Monitor are reentrant for the owning thread. Python threading.RLock is reentrant for the owning thread.
 
 If an object calls another method that acquires the same lock, a non-reentrant lock would deadlock against itself. Keep reentrancy scope clear so release counts stay balanced.
 

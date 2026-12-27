@@ -164,6 +164,7 @@ const WANDBOX_URL = "https://wandbox.org/api/compile.json";
 const WANDBOX_COMPILERS: Record<Exclude<LanguageId, "javascript">, string> = {
   java: "openjdk-jdk-21+35",
   csharp: "mono-6.12.0.199",
+  python: "cpython-3.14.10",
 };
 
 const JAVA_HARNESS = `import java.util.*;
@@ -370,6 +371,64 @@ public class LldTestBase
 
 `;
 
+const PYTHON_HARNESS = `import math
+
+
+def test(name):
+    def decorator(fn):
+        try:
+            fn()
+            print("__LLD_TEST__|PASS|" + name)
+        except Exception as error:
+            message = str(error).replace("\\r", " ").replace("\\n", " ")
+            print("__LLD_TEST__|FAIL|" + name + "|" + message)
+        return fn
+
+    return decorator
+
+
+def assert_true(condition, message="Expected condition to be true"):
+    if not condition:
+        raise AssertionError(message)
+
+
+def assert_equal(actual, expected, message=None):
+    if actual != expected:
+        prefix = "" if message is None else message + ": "
+        raise AssertionError(prefix + "expected " + str(expected) + ", got " + str(actual))
+
+
+def assert_deep_equal(actual, expected):
+    if actual != expected:
+        raise AssertionError("expected " + str(expected) + ", got " + str(actual))
+
+
+def assert_close(actual, expected, tolerance=1e-9):
+    if (
+        not isinstance(actual, (int, float))
+        or not isinstance(expected, (int, float))
+        or not math.isfinite(actual)
+        or not math.isfinite(expected)
+        or abs(actual - expected) > tolerance
+    ):
+        raise AssertionError(
+            "expected " + str(expected) + " (+/- " + str(tolerance) + "), got " + str(actual)
+        )
+
+
+def assert_throws(action, error_type=Exception):
+    try:
+        action()
+    except error_type:
+        return
+    except Exception as error:
+        raise AssertionError(
+            "expected " + error_type.__name__ + ", got " + type(error).__name__ + ": " + str(error)
+        )
+    raise AssertionError("Expected " + error_type.__name__)
+
+`;
+
 const LEADING_JAVA_IMPORT = /^\s*import\s+[^;]+;\s*\r?\n/;
 const LEADING_CSHARP_USING = /^\s*using\s+[^;]+;\s*\r?\n/;
 
@@ -421,6 +480,17 @@ export function buildCsharpSource(code: string, testCode: string): string {
   );
 }
 
+export function buildPythonSource(code: string, testCode: string): string {
+  return (
+    PYTHON_HARNESS +
+    "\n\n" +
+    code.replace(/\r\n/g, "\n") +
+    "\n\n" +
+    testCode.replace(/\r\n/g, "\n") +
+    "\n"
+  );
+}
+
 export function parseHarnessOutput(stdout: string): { results: TestResult[]; logs: string[] } {
   const results: TestResult[] = [];
   const logs: string[] = [];
@@ -453,7 +523,12 @@ async function runOnWandbox(
   code: string,
   testCode: string
 ): Promise<RunResult> {
-  const source = language === "java" ? buildJavaSource(code, testCode) : buildCsharpSource(code, testCode);
+  const source =
+    language === "java"
+      ? buildJavaSource(code, testCode)
+      : language === "python"
+        ? buildPythonSource(code, testCode)
+        : buildCsharpSource(code, testCode);
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 30000);
 
@@ -545,7 +620,7 @@ export function runTests(
   language: LanguageId = "javascript",
   timeoutMs = 4000
 ): Promise<RunResult> {
-  if (language === "java" || language === "csharp") {
+  if (language === "java" || language === "csharp" || language === "python") {
     return runOnWandbox(language, code, testCode);
   }
 

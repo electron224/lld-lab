@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/electron224/lld-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/electron224/lld-lab/actions/workflows/ci.yml)
 
-An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, concurrency, and interview problem solving in the browser. It includes 90 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, and C#, and 19 module quizzes.
+An interactive Low-Level Design workbook for learning object-oriented design, SOLID principles, design patterns, concurrency, and interview problem solving in the browser. It includes 90 short lessons, 22 pattern cards, 12 coding labs in JavaScript, Java, C#, and Python, and 19 module quizzes.
 
 **Live demo:** [lld-lab-three.vercel.app](https://lld-lab-three.vercel.app)
 
-The LLD curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook. The concurrency track follows the topic structure of the [AlgoMaster.io Concurrency Interview roadmap](https://algomaster.io/learn/concurrency-interview/course-roadmap), with JavaScript, Java, and C# examples.
+The LLD curriculum follows the structure of the [AlgoMaster.io Low-Level Design course](https://algomaster.io/learn/low-level-design/course-introduction): foundations, OOP, class relationships, design principles, SOLID, UML, design patterns, and an interview playbook. The concurrency track follows the topic structure of the [AlgoMaster.io Concurrency Interview roadmap](https://algomaster.io/learn/concurrency-interview/course-roadmap), with JavaScript, Java, C#, and Python examples.
 
 ![LLD Lab dashboard](docs/dashboard.png)
 
@@ -26,14 +26,14 @@ All progress is stored locally in the browser. There is no account, backend, or 
 ## Features
 
 - **90 focused lessons** across 19 modules, from OOP fundamentals and design patterns to the full concurrency interview track.
-- **12 runnable labs in 3 languages**: 6 full LLD problems and 6 pattern drills, each with JavaScript, Java, and C# starter code, language-specific examples, automated checks, and a reference solution.
-- **Language-switchable lesson and pattern examples**: code snippets in lessons and all 22 Pattern Lab cards render in idiomatic JavaScript, Java, or C# using the shared language selector.
+- **12 runnable labs in 4 languages**: 6 full LLD problems and 6 pattern drills, each with JavaScript, Java, C#, and Python starter code, language-specific examples, automated checks, and a reference solution.
+- **Language-switchable lesson and pattern examples**: code snippets in lessons and all 22 Pattern Lab cards render in idiomatic JavaScript, Java, C#, or Python using the shared language selector.
 - **In-browser JavaScript execution**: JavaScript runs in a Web Worker with a timeout, so an infinite loop does not freeze the page.
-- **Runnable Java and C#**: Java and C# submissions compile and run through the public Wandbox service, with per-language code saved in the browser.
-- **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, trade-offs, and three-language sketches.
+- **Runnable Java, C#, and Python**: Java, C#, and Python submissions compile and run through the public Wandbox service, with per-language code saved in the browser.
+- **22 pattern cards** covering creational, structural, and behavioral patterns with intent, problem, solution, use cases, trade-offs, and four-language sketches.
 - **19 module quizzes** with 72 questions and explanations for every answer.
 - **Progress tracking**: completed lessons, solved labs, quiz scores, last position, and separate code per language persist in `localStorage`.
-- **Responsive workbook UI**: blueprint-style diagrams, a desktop sidebar, a mobile navigation drawer, and a CodeMirror editor with JavaScript, Java, and C# syntax highlighting.
+- **Responsive workbook UI**: blueprint-style diagrams, a desktop sidebar, a mobile navigation drawer, and a CodeMirror editor with JavaScript, Java, C#, and Python syntax highlighting.
 - **Hash-based routing**: static hosting works without server rewrite rules.
 
 ## Screenshots
@@ -78,16 +78,16 @@ The pattern reference library:
 
 ### Pattern library
 
-22 cards across 5 creational, 7 structural, and 10 behavioral patterns. Each card explains the design pain first, then the pattern, three-language code sketch, when to use it, and its trade-offs.
+22 cards across 5 creational, 7 structural, and 10 behavioral patterns. Each card explains the design pain first, then the pattern in four languages, when to use it, and its trade-offs.
 
 ## Tech stack
 
 - [Vite 8](https://vite.dev/) and [React 19](https://react.dev/) with TypeScript 7
 - Custom CSS for the workbook and blueprint visual system
-- [CodeMirror 6](https://codemirror.net/) for the coding editor, with JavaScript, Java, and C# language support
+- [CodeMirror 6](https://codemirror.net/) for the coding editor, with JavaScript, Java, C#, and Python language support
 - `react-markdown`, `remark-gfm`, and `rehype-highlight` for lesson content
 - `lucide-react` for icons
-- A Web Worker for JavaScript tests and the [Wandbox API](https://wandbox.org/api/compile.json) for Java and C# tests
+- A Web Worker for JavaScript tests and the [Wandbox API](https://wandbox.org/api/compile.json) for Java, C#, and Python tests
 
 No UI framework, state library, or app-owned backend is used.
 
@@ -137,13 +137,14 @@ src/
   data/
     lessons.ts            90 lessons, 19 modules, and quiz questions
     patterns.ts           22 pattern cards
-    patternCode.ts        Java and C# pattern card sketches
-    concurrency*.ts       concurrency lessons and three-language code variants
-    problems/             12 labs with JavaScript, Java, and C# variants
+    patternCode.ts        Java, C#, and Python pattern card sketches
+    pythonLessonCode.ts   Python translations for lesson code snippets
+    concurrency*.ts       concurrency lessons and multi-language code variants
+    problems/             12 labs with JavaScript, Java, C#, and Python variants
   lib/
     progress.tsx          localStorage-backed progress context
     router.tsx            Minimal hash router
-    runner.ts             JavaScript worker and Wandbox Java/C# runner
+    runner.ts             JavaScript worker and Wandbox Java/C#/Python runner
   pages/                  Dashboard, roadmap, lesson, pattern lab, practice, quiz
   styles.css              Complete app styling
 ```
@@ -153,5 +154,5 @@ src/
 - Progress and saved code are stored only in the current browser profile. Clearing site data resets them.
 - Labs are design exercises focused on structure and contracts. They do not test performance, persistence, or real concurrency.
 - JavaScript code executes in an isolated Web Worker, not a secure sandbox. Only run code you trust.
-- Java and C# code is sent to the public Wandbox service for compilation and execution. It needs a network connection, has no API key or account, and the first run can take a few seconds. Do not submit sensitive code. Public-service availability and rate limits apply.
+- Java, C#, and Python code is sent to the public Wandbox service for compilation and execution. It needs a network connection, has no API key or account, and the first run can take a few seconds. Do not submit sensitive code. Public-service availability and rate limits apply.
 - The Vite production build reports a large chunk warning because CodeMirror and Markdown rendering are bundled eagerly. Splitting those routes with dynamic imports would remove the warning if needed.

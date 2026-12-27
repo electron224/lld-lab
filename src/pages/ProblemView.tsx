@@ -433,7 +433,7 @@ export function ProblemView({ problemId }: { problemId: string }) {
 
             {language !== "javascript" && (
               <p className="runner-note">
-                {languageLabel} tests run remotely through the public Wandbox compiler service.
+                {languageLabel} tests run remotely through the public Wandbox service.
                 The first run can take a few seconds.
               </p>
             )}

@@ -72,6 +72,7 @@ Even when the code is correct, concurrent programs are harder to read. The reade
    - JavaScript runs user code on one event loop, but asynchronous yields interleave tasks. Keep read-modify-write synchronous with no `await` between steps; use Web Workers and `SharedArrayBuffer` with `Atomics` when memory is truly shared across workers.
    - Java uses `synchronized`, `ReentrantLock`, or `java.util.concurrent` atomics.
    - C# uses `lock`, `Monitor`, `Interlocked`, or the Task Parallel Library.
+   - Python uses `threading.Lock`, `threading.RLock`, or multiprocessing primitives. The GIL does not make compound read-modify-write operations atomic.
 
 ~~~js
 class Counter {
@@ -89,7 +90,7 @@ class Counter {
 }
 ~~~
 
-For a Java or C# multithreaded version, the same critical section must be protected by a lock. Switch the language selector above to compare.
+For a Java, C#, or Python multithreaded version, the same critical section must be protected by a lock. Switch the language selector above to compare.
 
 ## Interview checklist
 

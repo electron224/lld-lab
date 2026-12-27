@@ -32,7 +32,7 @@ class FakeGateway extends PaymentGateway {
 }
 ~~~
 
-Realization is written differently by language: Java uses `implements SomeInterface`, C# lists the interface after `:` (for example `class StripeGateway : IPaymentGateway`), and JavaScript often uses a base class, a documented shape, or a TypeScript `interface` that disappears at runtime. In UML the line is dashed with a hollow triangle pointing at the interface.
+Realization is written differently by language: Java uses `implements SomeInterface`, C# lists the interface after `:` (for example `class StripeGateway : IPaymentGateway`), Python uses abstract base classes or `typing.Protocol`, and JavaScript often uses a base class, a documented shape, or a TypeScript `interface` that disappears at runtime. In UML the line is dashed with a hollow triangle pointing at the interface.
 
 ## Why this distinction matters
 
